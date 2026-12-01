@@ -714,3 +714,71 @@ Organizad el ejercicio en `src/app/stack/p21/` con tres archivos de pantalla (`i
 
 ---
 
+### Práctica 21. Stack con tres pantallas
+
+Reproducid el ejemplo del documento con tres pantallas y controles para navegar entre ellas. Desde la primera, abrid la segunda y la tercera; al navegar a la tercera, enviad un nombre de usuario y mostradlo al recibirlo.
+
+Utilizad `router.push()` y `useLocalSearchParams()` según se ha explicado. Comprobad también el botón de regreso de Android y la cabecera del navegador. Conservad el ejercicio anterior en su propia carpeta.
+
+![](./imagenes/practica21.png)
+
+![](./imagenes/practica21-1.png)
+
+![](./imagenes/practica21-2.png)
+
+![](./imagenes/practica21-3.png)
+
+---
+
+
+### Opciones de Stack Navigation
+
+Las opciones de cabecera se configuran mediante `options` o `screenOptions` en `<Stack.Screen />`. Por ejemplo:
+
+```tsx
+<Stack.Screen name="index" options={{
+  title: 'Mi nombre', headerTitleAlign: 'center',
+  headerStyle: { backgroundColor: '#216c76' },
+  headerTintColor: '#fff',
+  headerBackVisible: false,
+}} />
+```
+
+`headerBackVisible: false` oculta la representación habitual del botón de retroceso; **no desactiva necesariamente todos los gestos ni la navegación del sistema**. Para modificar el comportamiento completo hay opciones adicionales, pero no son necesarias para reproducir el ejercicio.
+
+![](./imagenes/practica21-4.png)
+
+![](./imagenes/practica21-5.png)
+
+---
+
+### Práctica 22. Personalizar la cabecera
+
+Cread un Stack de dos pantallas, cambiad el color de fondo de la cabecera, mostrad el título en blanco y centrado, utilizad vuestro nombre como título y ocultad el botón visual de regreso. Comparad el comportamiento al volver con los gestos de Android.
+
+![](./imagenes/practica22.png)
+
+![](./imagenes/practica22-1.png)
+
+![](./imagenes/practica22-2.png)
+
+---
+
+
+## Contexto con React Native y navegación
+
+`Context` permite compartir información entre componentes sin pasarla por todas las capas mediante props. Un proveedor envuelve las pantallas que necesitan acceder a ese estado; en Expo Router puede situarse dentro del `_layout.tsx` del ejercicio.
+
+```tsx
+import { createContext, useContext, useState } from 'react';
+type Tarea = { id: number; texto: string; completada: boolean };
+type TareasContexto = { tareas: Tarea[]; setTareas: React.Dispatch<React.SetStateAction<Tarea[]>> };
+const TareasContext = createContext<TareasContexto | null>(null);
+export function useTareas() {
+  const valor = useContext(TareasContext);
+  if (!valor) throw new Error('Falta el proveedor de tareas');
+  return valor;
+}
+```
+
+El proveedor tendrá el `useState` del listado, para que los cambios realizados desde una pantalla puedan verse en otra.
