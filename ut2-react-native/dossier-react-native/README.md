@@ -782,3 +782,72 @@ export function useTareas() {
 ```
 
 El proveedor tendrá el `useState` del listado, para que los cambios realizados desde una pantalla puedan verse en otra.
+
+![](./imagenes/practica22-3.png)
+
+![](./imagenes/practica22-4.png)
+
+---
+
+### Práctica 23. Lista de tareas
+
+Construid dos pantallas: listado (`FlatList`) y edición/creación. Debe ser posible **añadir, marcar como completada, editar y eliminar** tareas. Representad las tareas completadas con texto tachado e icono diferente. Generad identificadores y compartid el estado a través de un Context, sin perderlo al navegar entre las dos pantallas.
+
+![](./imagenes/practica23.png)
+
+![](./imagenes/practica23-1.png)
+
+![](./imagenes/practica23-2.png)
+
+![](./imagenes/practica23-3.png)
+
+![](./imagenes/practica23-4.png)
+
+
+---
+
+
+## Drawer Navigation
+
+Un navegador Drawer muestra un menú lateral. Para trabajar con Expo Router utilizaremos el navegador Drawer compatible con el SDK del proyecto. **Antes de instalar dependencias, consultad la documentación de la versión que estéis utilizando:** https://docs.expo.dev/router/advanced/drawer/ .
+
+En versiones actuales de Expo Router, la instalación en Android requiere normalmente las bibliotecas de animación y gestos compatibles:
+
+```bash
+npx expo install react-native-reanimated react-native-worklets react-native-gesture-handler
+```
+
+No instaléis bibliotecas que requieran cambios manuales en Gradle para estas prácticas. Si vuestra versión indica un procedimiento distinto, seguid la documentación de esa versión.
+
+---
+
+
+### Layout Drawer en Expo Router
+
+Una carpeta con un `_layout.tsx` propio puede definir sus opciones de menú:
+
+```tsx
+// src/app/drawer/p24/_layout.tsx
+import { Drawer } from 'expo-router/drawer';
+export default function Layout() {
+  return (
+    <Drawer>
+      <Drawer.Screen name="index" options={{ title: 'Inicio', drawerLabel: 'Inicio' }} />
+      <Drawer.Screen name="about" options={{ title: 'Acerca de', drawerLabel: 'Acerca de' }} />
+    </Drawer>
+  );
+}
+```
+
+Los archivos `index.tsx` y `about.tsx` deben existir dentro de esa carpeta. El Drawer del ejercicio se abre desde el índice principal mediante un enlace a `/drawer/p24`.
+
+![](./imagenes/practica23-5.png)
+
+![](./imagenes/practica23-6.png)
+
+---
+
+
+### Combinar Drawer con Stack
+
+Un elemento del Drawer puede abrir un conjunto de pantallas gestionadas por Stack. Para mantener separados los patrones, cread subcarpetas con sus propios layouts. Así el menú lateral y la navegación hacia pantallas de detalle pueden coexistir.

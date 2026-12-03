@@ -1,22 +1,28 @@
-import { View, Text, Button, StyleSheet } from 'react-native';
+import { View, Button, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 
-export default function PantallaUno() {
+export default function Practica22Index() {
   const router = useRouter();
 
   return (
     <View style={styles.container}>
-      <Text style={styles.titulo}>Práctica 22 - Pantalla 1</Text>
       <Button
-        title="Ir a la Segunda Pantalla"
-        color="#216c76"
+        title="1. Cabecera"
         onPress={() => router.push('/practica22/Cabecera')}
+      />
+      <Button
+        title="2. Contexto"
+        onPress={() => router.push('/practica22/Contexto')}
       />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 15, padding: 20 },
-  titulo: { fontSize: 20, fontWeight: 'bold' },
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    padding: 20,
+    gap: 12,
+  },
 });
