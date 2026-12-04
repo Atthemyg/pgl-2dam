@@ -7,12 +7,17 @@ import {
   Button,
   StyleSheet,
 } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useRouter, usePathname } from 'expo-router';
 import { useTareas } from '../app/practica23/_layout';
 
 export default function ListaTareasScreen() {
   const { tareas, setTareas } = useTareas();
   const router = useRouter();
+  const pathname = usePathname();
+
+  const basePractica = pathname.includes('practica24')
+    ? '/practica24'
+    : '/practica23';
 
   const alternarCompletada = (id: number) => {
     setTareas(
@@ -31,15 +36,14 @@ export default function ListaTareasScreen() {
       <FlatList
         data={tareas}
         keyExtractor={(item) => item.id.toString()}
-        contentContainerStyle={styles.lista}
         renderItem={({ item }) => (
-          <View style={styles.tarjeta}>
+          <View style={styles.fila}>
             <TouchableOpacity
               style={styles.zonaTexto}
               onPress={() => alternarCompletada(item.id)}
             >
               <Text style={styles.icono}>
-                {item.completada ? '☑️' : '⬜'}
+                {item.completada ? '✅' : '⬜'}
               </Text>
               <Text
                 style={[
@@ -55,16 +59,16 @@ export default function ListaTareasScreen() {
               <TouchableOpacity
                 onPress={() =>
                   router.push({
-                    pathname: '/practica23/EdicionTarea',
+                    pathname: `${basePractica}/tareas/EdicionTarea` as any,
                     params: { id: item.id.toString() },
                   })
                 }
               >
-                <Text style={styles.btnIcono}>✏️</Text>
+                <Text style={styles.botonEditar}>✏️</Text>
               </TouchableOpacity>
 
               <TouchableOpacity onPress={() => eliminarTarea(item.id)}>
-                <Text style={styles.btnIcono}>🗑️</Text>
+                <Text style={styles.botonEliminar}>🗑️</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -72,8 +76,10 @@ export default function ListaTareasScreen() {
       />
 
       <Button
-        title="Nueva tarea"
-        onPress={() => router.push('/practica23/EdicionTarea')}
+        title="Nueva Tarea"
+        onPress={() =>
+          router.push(`${basePractica}/tareas/EdicionTarea` as any)
+        }
       />
     </View>
   );
@@ -83,46 +89,42 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 16,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: '#fff',
   },
-  lista: {
-    gap: 10,
-    paddingBottom: 16,
-  },
-  tarjeta: {
+  fila: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#fff',
-    padding: 14,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: '#ddd',
+    paddingVertical: 12,
+    paddingHorizontal: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: '#eee',
   },
   zonaTexto: {
     flexDirection: 'row',
     alignItems: 'center',
     flex: 1,
-    gap: 10,
   },
   icono: {
     fontSize: 18,
+    marginRight: 10,
   },
   texto: {
     fontSize: 16,
-    color: '#222',
-    flexShrink: 1,
+    color: '#333',
   },
   textoCompletado: {
     textDecorationLine: 'line-through',
-    color: '#888',
+    color: '#999',
   },
   acciones: {
     flexDirection: 'row',
     gap: 14,
-    marginLeft: 10,
   },
-  btnIcono: {
+  botonEditar: {
+    fontSize: 18,
+  },
+  botonEliminar: {
     fontSize: 18,
   },
 });

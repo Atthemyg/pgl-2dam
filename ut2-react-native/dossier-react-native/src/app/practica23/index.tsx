@@ -8,8 +8,9 @@ export default function Practica23Index() {
     <View style={styles.container}>
       <Button
         title="1. Lista de tareas"
-        onPress={() => router.push('/practica23/ListaTareas')}
+        onPress={() => router.push('/practica23/tareas/ListaTareas')}
       />
+
       <Button
         title="2. Layout Drawer"
         onPress={() => router.push('/practica23/drawer' as any)}

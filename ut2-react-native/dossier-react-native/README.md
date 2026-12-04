@@ -851,3 +851,51 @@ Los archivos `index.tsx` y `about.tsx` deben existir dentro de esa carpeta. El D
 ### Combinar Drawer con Stack
 
 Un elemento del Drawer puede abrir un conjunto de pantallas gestionadas por Stack. Para mantener separados los patrones, cread subcarpetas con sus propios layouts. Así el menú lateral y la navegación hacia pantallas de detalle pueden coexistir.
+
+![](./imagenes/practica23-7.png)
+
+---
+
+### Práctica 24. Drawer con tareas y «About»
+
+Implementad lo siguiente: el Drawer tendrá una opción para acceder a un Stack con la pantalla de tareas y sus detalles, y otra opción **AboutScreen** con información personal (nombre, curso, etc.). Podéis reutilizar el contexto y la interfaz de la práctica 23 sin eliminar aquella práctica.
+
+![](./imagenes/practica24.png)
+
+![](./imagenes/practica24-1.png)
+
+![](./imagenes/practica24-2.png)
+
+---
+
+
+### Opciones de Drawer Navigation
+
+Las opciones de `Drawer` se configuran con `screenOptions` y `options`. Podéis modificar el ancho, el fondo, la cabecera, el texto de las opciones y el elemento seleccionado.
+
+```tsx
+<Drawer screenOptions={{
+  drawerStyle: { width: 250, backgroundColor: '#f3f8f7' },
+  drawerActiveTintColor: '#0b776a',
+  headerTintColor: '#fff',
+  headerStyle: { backgroundColor: '#0b776a' },
+}} />
+```
+
+Consultad los nombres de las propiedades en la documentación actual de React Navigation cuando necesitéis personalizaciones no mostradas aquí.
+
+![](./imagenes/practica24-3.png)
+
+![](./imagenes/practica24-4.png)
+
+---
+
+### Práctica 25. Personalización y orientación del Drawer
+
+Reproducid el ejemplo anterior y **girad el emulador de Android Studio** para comprobar si el menú permanece visible al cambiar la orientación. Modificad el color de fondo del menú lateral y configurad una anchura de **200** mediante `drawerStyle: { width: 200 }`.
+
+Explorad también la opción `drawerContent`: personalizad su contenido y comparad el comportamiento del menú con y sin esa propiedad. Si creáis vuestro propio contenido, debéis incluir enlaces funcionales a las pantallas (podéis utilizar `DrawerItemList` y las propiedades recibidas por `drawerContent`). **Observad y explicad** qué ocurre con los enlaces cuando el contenido predeterminado se sustituye por uno personalizado.
+
+Guardad esta versión sin eliminar la práctica 24. En el README incorporad capturas en vertical y horizontal.
+
+---
