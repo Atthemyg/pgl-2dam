@@ -3,8 +3,6 @@ import { View, Text, Pressable, useWindowDimensions, StyleSheet } from 'react-na
 import { Drawer, DrawerContent } from 'expo-router/drawer';
 import { router } from 'expo-router';
 import { TareasContext, Tarea } from '../practica23/_layout';
-import ListaTareasScreen from '../../screens/ListaTareasScreen';
-import AboutScreen from '../../screens/AboutScreen';
 
 function drawerPersonalizado(props: any) {
   return (
@@ -15,7 +13,7 @@ function drawerPersonalizado(props: any) {
 
       <Pressable
         style={styles.botonMenu}
-        onPress={() => props.navigation.navigate('index')}
+        onPress={() => props.navigation.navigate('tareas')}
       >
         <Text style={styles.textoBoton}>Tareas</Text>
       </Pressable>
@@ -59,8 +57,8 @@ export default function Practica25Layout() {
         drawerContent={(props) => drawerPersonalizado(props)}
       >
         <Drawer.Screen
-          name="index"
-          options={{ title: 'Tareas' }}
+          name="tareas"
+          options={{ title: 'Tareas', headerShown: false }}
         />
         <Drawer.Screen
           name="About"

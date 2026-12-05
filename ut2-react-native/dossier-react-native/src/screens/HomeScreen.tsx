@@ -41,6 +41,13 @@ export default function HomeScreen() {
                     <Text style={styles.textoBoton}>Ir a Cambiar Pantalla</Text>
                     <Ionicons name="arrow-forward-outline" size={20} color="#ffffff" />
                 </TouchableOpacity>
+
+                <Link href="/stack/p20/Tipado" asChild>
+                    <TouchableOpacity style={styles.botonTipado}>
+                        <Text style={styles.textoBoton}>Ir a Tipado</Text>
+                        <Ionicons name="arrow-forward-outline" size={20} color="#ffffff" />
+                    </TouchableOpacity>
+                </Link>
             </View>
         </View>
     );
@@ -93,7 +100,17 @@ const styles = StyleSheet.create({
     },
     botonSecundario: {
         backgroundColor: '#6f42c1',
-        marginBottom: 0,
+    },
+    botonTipado: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: '#0dcaf0',
+        paddingVertical: 12,
+        paddingHorizontal: 20,
+        borderRadius: 8,
+        gap: 8,
+        width: '100%',
     },
     textoBoton: {
         color: '#ffffff',

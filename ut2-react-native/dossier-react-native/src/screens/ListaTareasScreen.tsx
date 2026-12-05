@@ -15,9 +15,11 @@ export default function ListaTareasScreen() {
   const router = useRouter();
   const pathname = usePathname();
 
-  const basePractica = pathname.includes('practica24')
-    ? '/practica24'
-    : '/practica23';
+    const basePractica = pathname.includes('practica25')
+    ? '/practica25'
+    : pathname.includes('practica24')
+      ? '/practica24'
+      : '/practica23';
 
   const alternarCompletada = (id: number) => {
     setTareas(

@@ -1,1 +1,1 @@
-//export { default } from '@/screens/TipadoScreen';
+export { default } from '@/screens/TipadoScreen';

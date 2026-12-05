@@ -368,7 +368,16 @@ Cada enlace apunta a un archivo real (por ejemplo, `src/app/practica01.tsx` expo
 
 ### Práctica 11. Hook personalizado para la calculadora
 
-Extraed de la calculadora las variables de estado y las funciones que no forman parte del JSX a un hook `src/hooks/useCalculadora.ts`. La pantalla importará el hook y utilizará los valores y funciones que este devuelva. Comprobad que la calculadora sigue funcionando.
+La pantalla de la calculadora mezclaba el JSX con todo el estado y la lógica, así que saco lo que no es interfaz a un hook propio: `src/hooks/useCalculadora.ts`. Allí dejo los estados (`pantalla`, `valorAnterior`, `operador` y `esperandoNuevoNumero`) y las funciones (`limpiarTodo`, `pulsarNumero`, `pulsarPunto`, `cambiarSigno`, `calcularPorcentaje`, `seleccionarOperador` y `calcularIgual`). La pantalla solo llama al hook y usa lo que este devuelve:
+
+```tsx
+const {
+  pantalla, limpiarTodo, pulsarNumero, pulsarPunto,
+  cambiarSigno, calcularPorcentaje, seleccionarOperador, calcularIgual,
+} = useCalculadora();
+```
+
+Si intento dividir entre cero, el hook muestra una alerta en lugar de dejar que aparezca `Infinity`. Comprobé que la calculadora sigue funcionando igual que antes de moverlo todo.
 
 ![](./imagenes/practica11.png)
 
@@ -379,7 +388,7 @@ Extraed de la calculadora las variables de estado y las funciones que no forman 
 
 ### Alertas
 
-`Alert.alert()` muestra un diálogo nativo para informar al usuario o solicitar una confirmación. Acepta un título, un mensaje y botones con funciones asociadas:
+`Alert.alert()` muestra un diálogo nativo para informar al usuario o pedirle una confirmación. Recibe un título, un mensaje y una lista de botones con sus funciones. Para probarlo lo uso en el botón **AC** de la calculadora: antes de borrar pide confirmación.
 
 ```tsx
 import { Alert } from 'react-native';
@@ -389,7 +398,7 @@ Alert.alert('Cambiar color', '¿Aplicar el nuevo fondo?', [
 ]);
 ```
 
-El cambio se produce al pulsar «Aceptar»; si se cancela, el estado no se modifica.
+El cambio solo se hace al pulsar «Aceptar»; si cancelo, el estado no se toca.
 
 ![](./imagenes/practica11-1.png)
 
@@ -397,9 +406,9 @@ El cambio se produce al pulsar «Aceptar»; si se cancela, el estado no se modif
 
 ### Práctica 12. Color aleatorio con confirmación
 
-Cread una pantalla con un botón «Cambiar de color». Al pulsarlo elegid aleatoriamente un color de una lista y mostrad una alerta indicando cuál se propone. Si se acepta, cambiad el fondo; si se cancela, conservad el anterior.
+Una pantalla con el botón «Cambiar de color». Guardo una lista de siete colores y, al pulsar, elijo uno al azar con `Math.random()`. Una alerta me dice cuál se propone: si acepto, cambia el fondo (el estado `colorPreferido` empieza en verde); si cancelo, se queda el anterior.
 
-Para solicitar texto dentro de un diálogo en Android, crearemos un componente compatible con Expo en lugar de depender de un paquete nativo de terceros.
+Quería también pedir el color escribiéndolo, pero `Alert.prompt()` solo existe en iOS, así que en Android no me sirve. Lo resuelvo con un componente propio que funciona en Expo sin instalar ningún paquete nativo.
 
 ![](./imagenes/practica12.png)
 
@@ -410,7 +419,7 @@ Para solicitar texto dentro de un diálogo en Android, crearemos un componente c
 
 ### Solicitar texto mediante `Modal` y `TextInput`
 
-`Alert.prompt()` no se utiliza del mismo modo en Android e iOS. Para pedir un valor de texto en ambos sistemas, cread un componente con `Modal`, un `TextInput` y dos controles para cancelar o aceptar.
+Para pedir un texto en Android e iOS por igual monto el diálogo con un `Modal`, un `TextInput` y dos botones, uno para cancelar y otro para aceptar.
 
 ```tsx
 const [visible, setVisible] = useState(false);
@@ -427,7 +436,7 @@ const [colorEscrito, setColorEscrito] = useState('lightblue');
 </Modal>
 ```
 
-> Este ejemplo enseña la estructura del diálogo; antes de utilizar el color escrito, comprobad que sea un valor válido. El estado `fondo` se declara en la pantalla como en la práctica 12.
+> Este ejemplo solo enseña la estructura del diálogo. El estado `fondo` se declara en la pantalla, igual que en la práctica 12, y el color escrito se valida en la práctica siguiente.
 
 ![](./imagenes/practica12-2.png)
 
@@ -437,11 +446,11 @@ const [colorEscrito, setColorEscrito] = useState('lightblue');
 
 ### Práctica 13. Introducir el color
 
-Repetid la práctica 12, pero permitiendo escribir el color mediante el diálogo. Al aceptar un valor válido, cambiad el fondo de la pantalla. Si se cancela, no cambiéis nada.
+Repito la práctica 12, pero ahora el color lo escribo yo en el diálogo. Antes de aplicarlo compruebo que sea válido: o está en mi lista de nombres permitidos, o es un código hexadecimal de 3 o 6 cifras (lo compruebo con una expresión regular). Si no lo es, salta una alerta «Color no válido» y el diálogo se queda abierto. Si cancelo, no cambio nada.
 
 ### `Switch`
 
-`Switch` es un control booleano. Se conecta a `value` y `onValueChange` y permite personalizar el color del indicador con `thumbColor`.
+`Switch` es un control booleano. Se conecta con `value` y `onValueChange`, y con `thumbColor` cambio el color del indicador.
 
 ```tsx
 <Switch value={activo} onValueChange={setActivo} thumbColor={activo ? 'orange' : 'brown'} />
@@ -453,7 +462,7 @@ Repetid la práctica 12, pero permitiendo escribir el color mediante el diálogo
 
 ### Práctica 14. Borde activado por Switch
 
-Reproducid el control de referencia: indicador marrón cuando está desactivado y naranja cuando está activado. Al activarlo, mostrad un borde rojo alrededor de la pantalla; al desactivarlo, quitad el borde.
+Reproduzco el control de referencia: el indicador es marrón cuando está desactivado y naranja cuando está activado. Al activarlo aparece un borde rojo alrededor de la pantalla, y al desactivarlo desaparece. Lo consigo con un estilo condicional en el contenedor (`activo && styles.bordeActivo`) y un texto que dice si está «Activado» o «Desactivado».
 
 ![](./imagenes/practica14.png)
 
@@ -462,9 +471,9 @@ Reproducid el control de referencia: indicador marrón cuando está desactivado 
 
 ### Formularios
 
-En React Native no utilizamos la etiqueta HTML `<form>`. Los componentes `TextInput`, `Switch` y `Button` permiten crear formularios controlados con `useState`.
+En React Native no existe la etiqueta HTML `<form>`. Con `TextInput`, `Switch` y `Button` monto formularios controlados con `useState`.
 
-Para el formulario de persona trabajaremos con los campos `nombre`, `edad`, `casado` y `jubilado`:
+Para el formulario de persona uso los campos `nombre`, `edad`, `casado` y `jubilado`:
 
 ```tsx
 type DatosPersona = {
@@ -478,7 +487,7 @@ const [datos, setDatos] = useState<DatosPersona>({
 });
 ```
 
-Mantendremos inicialmente la edad como texto y la convertiremos a número al validarla (`Number(datos.edad)`); así evitamos errores al borrar o editar los caracteres del campo.
+La edad la dejo como texto y la convierto a número al validar (`Number(datos.edad)`). Así no me da problemas cuando borro o edito los caracteres del campo.
 
 ![](./imagenes/practica14-1.png)
 
@@ -488,7 +497,7 @@ Mantendremos inicialmente la edad como texto y la convertiremos a número al val
 
 ### Actualizar un campo del formulario
 
-Podemos utilizar una función reutilizable con un nombre de campo tipado. `keyof DatosPersona` indica que únicamente se admitirán campos existentes en el formulario.
+En vez de una función por campo escribo una sola, con el nombre del campo tipado. `keyof DatosPersona` hace que solo se acepten campos que existen en el formulario.
 
 ```tsx
 function cambiarCampo<K extends keyof DatosPersona>(campo: K, valor: DatosPersona[K]) {
@@ -498,7 +507,7 @@ function cambiarCampo<K extends keyof DatosPersona>(campo: K, valor: DatosPerson
 // <Switch value={datos.jubilado} onValueChange={v => cambiarCampo('jubilado', v)} />
 ```
 
-Al enviar el formulario, comprobad que el nombre no esté vacío y que la edad pueda convertirse en un número válido. Podéis mostrar los datos mediante una alerta o un resumen en pantalla.
+Al enviar el formulario compruebo que el nombre no esté vacío y que la edad sea un número válido, y muestro los datos en una alerta.
 
 ![](./imagenes/practica14-2.png)
 
@@ -506,7 +515,7 @@ Al enviar el formulario, comprobad que el nombre no esté vacío y que la edad p
 
 ### Práctica 15. Completar el formulario
 
-Reproducid el ejemplo de persona (nombre, edad y jubilación) e **incorporad el `Switch` del campo `casado`**. Los cuatro campos deben actualizar correctamente el estado y mostrarse en un resumen final.
+Reproduzco el ejemplo de persona (nombre, edad y jubilación) y **añado el `Switch` del campo `casado`**. Al enviar valido el nombre y que la edad sea un entero no negativo; si algo falla, sale una alerta de error, y si todo está bien, otra alerta resume los cuatro campos.
 
 ![](./imagenes/practica15.png)
 
@@ -517,13 +526,13 @@ Reproducid el ejemplo de persona (nombre, edad y jubilación) e **incorporad el 
 
 ## Listas
 
-React Native incluye `ScrollView`, `FlatList` y `SectionList`. `ScrollView` es útil con pocos elementos porque renderiza todo su contenido; **`FlatList` virtualiza listas largas**, representando preferentemente los elementos próximos a la zona visible. `SectionList` permite agruparlos por secciones.
+React Native trae `ScrollView`, `FlatList` y `SectionList`. `ScrollView` me sirve con pocos elementos porque renderiza todo su contenido de golpe. **`FlatList` virtualiza las listas largas**: pinta sobre todo los elementos cercanos a la zona visible. `SectionList` agrupa los elementos por secciones.
 
 ![](./imagenes/practica15-2.png)
 
 ### `FlatList`
 
-Las propiedades fundamentales son `data`, `renderItem` y `keyExtractor`. Se pueden añadir `ListHeaderComponent`, `ItemSeparatorComponent` y `ListEmptyComponent`.
+Las propiedades fundamentales son `data`, `renderItem` y `keyExtractor`. Además uso `ListHeaderComponent`, y existen `ItemSeparatorComponent` y `ListEmptyComponent`.
 
 ```tsx
 import { FlatList, Text, View } from 'react-native';
@@ -546,7 +555,7 @@ const personas = [{ id: '1', nombre: 'Ana' }, { id: '2', nombre: 'Luis' }];
 
 ### Práctica 16. Lista de productos
 
-Sustituid la lista de personas del ejemplo por una lista de productos. Cada elemento mostrará **nombre, precio y stock**. No añadáis separador entre elementos. Utilizad `index` dentro de `renderItem` para alternar el color de fondo entre posiciones pares e impares. La cabecera debe decir «Lista Productos», estar centrada y tener un tamaño mayor.
+Sustituyo la lista de personas por una de ocho productos. Cada elemento muestra **nombre, precio y stock**. No pongo separador entre elementos; en su lugar uso `index` dentro de `renderItem` para alternar el color de fondo entre posiciones pares e impares. La cabecera dice «Lista Productos», está centrada y tiene un tamaño de letra mayor.
 
 ![](./imagenes/practica16.png)
 
@@ -554,9 +563,9 @@ Sustituid la lista de personas del ejemplo por una lista de productos. Cada elem
 
 ### Práctica 17. Tarjetas para calcular el IMC
 
-Cread un componente `CardPersona.tsx` con los campos `id`, `nombre`, `altura` y `peso` y el cálculo del índice de masa corporal (IMC = peso en kg / altura en metros al cuadrado). La pantalla contenedora tendrá un botón «+» para añadir tarjetas y cada tarjeta dispondrá de un botón para eliminarla.
+Creo el componente `CardPersona.tsx`, que recibe un `id` y guarda en estado local el nombre, la altura y el peso. Calcula el IMC (peso en kg dividido entre la altura en metros al cuadrado). Acepto la coma como separador decimal y, si falta un dato o es cero o negativo, muestra `--`, así que nunca divido entre cero.
 
-**Claves de implementación:** el contenedor mantiene un array de identificadores y crea las tarjetas con claves estables; cada tarjeta puede gestionar sus campos locales, mientras que la eliminación se comunica al componente padre mediante una función recibida por props. Validar las cifras evita dividir entre cero.
+La pantalla contenedora tiene un botón «+» que añade tarjetas. **Cómo lo he planteado:** la pantalla guarda un array de identificadores en estado y pinta una tarjeta por cada uno con una clave estable (`keyExtractor`). Cada tarjeta lleva sus propios campos, y para eliminarla llama a una función que recibe por props (`onEliminar`) y que filtra ese id del array del padre.
 
 ![](./imagenes/practica17.png)
 
@@ -565,14 +574,14 @@ Cread un componente `CardPersona.tsx` con los campos `id`, `nombre`, `altura` y 
 
 ## Iconos
 
-**Con Expo utilizaremos `@expo/vector-icons`**, que proporciona familias como Ionicons, MaterialIcons o FontAwesome sin modificar manualmente Gradle.
+**Con Expo uso `@expo/vector-icons`**, que trae familias como Ionicons, MaterialIcons o FontAwesome sin tener que tocar Gradle a mano.
 
 ```tsx
 import { Ionicons } from '@expo/vector-icons';
 <Ionicons name="car-outline" size={40} color="blue" />
 ```
 
-Consultad los nombres de iconos en https://icons.expo.fyi/ . El nombre debe existir en la familia elegida; los tipos de TypeScript ayudan a localizar errores de escritura.
+Los nombres de los iconos los busco en https://icons.expo.fyi/. El nombre tiene que existir en la familia elegida, y los tipos de TypeScript me avisan si lo escribo mal.
 
 ![](./imagenes/practica17-1.png)
 
@@ -581,9 +590,9 @@ Consultad los nombres de iconos en https://icons.expo.fyi/ . El nombre debe exis
 
 ### Elegir la familia correcta de iconos
 
-Cada familia tiene su propio catálogo. Por ejemplo, el icono `car-outline` pertenece a Ionicons y se importa desde `@expo/vector-icons/Ionicons` o como `{ Ionicons }` de `@expo/vector-icons`, según la forma que prefiráis. Las propiedades más habituales son `name`, `size` y `color`.
+Cada familia tiene su propio catálogo. El icono `car-outline`, por ejemplo, es de Ionicons y lo importo como `{ Ionicons }` de `@expo/vector-icons`. Las propiedades que más uso son `name`, `size` y `color`. Para probarlo hice dos variantes de la tarjeta del IMC con iconos: `CardPersonaIconos` y `CardPersonaFamilia`.
 
-Las figuras ilustran el aspecto de los iconos, pero la **instalación de fuentes mediante Gradle no se realiza en Expo**. Aseguraos de que los iconos se representan tanto en la práctica como en el emulador.
+En Expo **no hay que instalar las fuentes de los iconos con Gradle**; comprobé que los iconos se ven bien tanto en la práctica como en el emulador.
 
 ![](./imagenes/practica17-2.png)
 
@@ -591,7 +600,7 @@ Las figuras ilustran el aspecto de los iconos, pero la **instalación de fuentes
 
 ### Práctica 18. Diario de emociones
 
-Cread una pantalla con `TextInput`, un botón y una zona donde mostrar las entradas del diario. Cada entrada contendrá el texto escrito, la fecha y la hora (incluidos los segundos) y un icono de emoción. Si el texto incluye `:-)`, mostrad un icono sonriente; si incluye `:-(`, un icono triste. Guardad las entradas en un array de estado para que no desaparezcan al añadir otra.
+Una pantalla con un `TextInput`, un botón y una zona donde se van mostrando las entradas del diario. Cada entrada guarda el texto escrito, la fecha y la hora (con segundos) y un icono de emoción: si el texto incluye `:-)` sale un icono sonriente, si incluye `:-(` uno triste, y si no incluye ninguno, un icono neutro. Las entradas viven en un array de estado, y añado la nueva al principio para que las anteriores no desaparezcan. Si el campo está vacío no añado nada, y al guardar cierro el teclado.
 
 ![](./imagenes/practica18.png)
 
@@ -599,7 +608,7 @@ Cread una pantalla con `TextInput`, un botón y una zona donde mostrar las entra
 
 ### Práctica 19. Insertar emoticonos en el texto
 
-Cread otra pantalla con varios iconos de emociones encima de un `TextInput`. Al pulsar uno de los iconos, añadid la secuencia de texto correspondiente (por ejemplo, `:-)` o `:-(`) al final del contenido del campo. Utilizad `setTexto(actual => actual + ' :-)')` y mantened el campo controlado.
+Otra pantalla con cuatro iconos de emociones encima de un `TextInput`. Al pulsar uno, añado su secuencia de texto (`:-)`, `:-(`, `:-D` o `:-O`) al final del contenido con ``setTexto(actual => `${actual} ${secuencia}`)``, y así el campo sigue siendo controlado. Añadí además un botón para borrar todo el texto.
 
 ![](./imagenes/practica19.png)
 
@@ -608,20 +617,20 @@ Cread otra pantalla con varios iconos de emociones encima de un `TextInput`. Al 
 
 ## Navegación en React Native
 
-En aplicaciones móviles es habitual utilizar tres patrones: **Stack**, donde una pantalla abre otra y es posible volver; **Drawer**, un menú lateral; y **Tabs**, pestañas para cambiar entre apartados.
+En aplicaciones móviles se usan sobre todo tres patrones: **Stack**, donde una pantalla abre otra y se puede volver; **Drawer**, un menú lateral; y **Tabs**, pestañas para cambiar entre apartados.
 
-En nuestro proyecto Expo usaremos **Expo Router**, que incorpora navegación basada en archivos y permite definir estos tres patrones sin crear un `NavigationContainer` en `App.tsx`.
+En mi proyecto Expo uso **Expo Router**, que navega a partir de los archivos y permite definir estos patrones sin crear un `NavigationContainer` en `App.tsx`.
 
-La ruta `src/app/practica01.tsx` corresponde a `/practica01`. Para navegar se utiliza `<Link href="/practica01">...</Link>` o `router.push('/practica01')`. Cuando una práctica necesite varias pantallas, añadiremos un directorio específico con archivos para cada ruta.
+La ruta `src/app/practica01` corresponde a `/practica01`. Para navegar uso `<Link href="/practica01">...</Link>` o `router.push('/practica01')`. Cuando una práctica necesita varias pantallas, le creo una carpeta propia con un archivo por ruta.
 
-**Regla del dossier:** mantendréis `src/app/index.tsx` como índice de prácticas. Las navegaciones particulares no sustituirán el índice general ni modificarán las rutas de otros ejercicios.
+**Regla que me pongo en el dossier:** `src/app/index.tsx` se mantiene como índice de prácticas. Las navegaciones de cada ejercicio no lo sustituyen ni modifican las rutas de los demás.
 
 ---
 
 
 ### Estructura de navegación
 
-Un ejemplo de rutas para un ejercicio de navegación Stack es:
+La práctica 20 la organizo así:
 
 ```text
 src/app/
@@ -631,46 +640,54 @@ src/app/
     └── p20/
         ├── _layout.tsx
         ├── index.tsx
-        └── detalle.tsx
+        ├── Profile.tsx
+        ├── CambiarPantalla.tsx
+        └── Tipado.tsx
 ```
 
-`_layout.tsx` establece el navegador que comparten las pantallas de esa carpeta. En la raíz de la aplicación podemos utilizar un `Stack` que incluya el índice y las rutas de prácticas:
+`_layout.tsx` define el navegador que comparten las pantallas de esa carpeta. En la raíz uso un `Stack` con el título del índice y una entrada por práctica con la cabecera oculta, porque cada ejercicio tiene la suya:
 
 ```tsx
 // src/app/_layout.tsx
-import { Stack } from 'expo-router';
-export default function RootLayout() {
-  return <Stack screenOptions={{ headerShown: false }} />;
-}
+<Stack>
+  <Stack.Screen name="index" options={{ title: 'Índice de Prácticas' }} />
+  <Stack.Screen name="practica01" options={{ headerShown: false }} />
+  {/* ... una por práctica ... */}
+  <Stack.Screen name="stack/p20" options={{ headerShown: false }} />
+</Stack>
 ```
 
-No es necesario configurar manualmente `MainActivity.java`, el `AndroidManifest.xml` ni Gradle para mostrar estas pantallas en Expo Go.
+No hace falta tocar `MainActivity.java`, el `AndroidManifest.xml` ni Gradle para ver estas pantallas en Expo Go.
 
 ---
 
 
 ### Stack Navigation
 
-Un navegador Stack mantiene una pila de pantallas. Cuando abrimos otra pantalla mediante `router.push`, esta se coloca encima de la anterior; con `router.back()` regresamos cuando existe una pantalla previa. Expo Router utiliza `Stack` para configurar este comportamiento.
+Un navegador Stack mantiene una pila de pantallas. Al abrir otra con `router.push`, esta se coloca encima de la anterior, y con `router.back()` vuelvo si hay una pantalla previa. En Expo Router configuro este comportamiento con `Stack`.
 
 ```tsx
 // src/app/stack/p20/_layout.tsx
 import { Stack } from 'expo-router';
-export default function Layout() {
-  return <Stack><Stack.Screen name="index" options={{ title: 'Inicio' }} />
-                <Stack.Screen name="detalle" options={{ title: 'Detalle' }} /></Stack>;
+export default function P20StackLayout() {
+  return (
+    <Stack screenOptions={{ headerStyle: { backgroundColor: '#198754' }, headerTintColor: '#ffffff' }}>
+      <Stack.Screen name="index" options={{ title: 'Inicio - Primer Stack' }} />
+      <Stack.Screen name="Profile" options={{ title: 'Segunda Pantalla' }} />
+    </Stack>
+  );
 }
 ```
 
-En `index.tsx` podéis utilizar `<Link href="/stack/p20/detalle">Ir a detalle</Link>`; en `detalle.tsx` mostrad un texto y utilizad `router.back()` para regresar. Los archivos forman parte del mismo proyecto Expo.
+En `index.tsx` pongo un `<Link href="/stack/p20/Profile">` para ir a la segunda pantalla, y en `Profile.tsx` un botón con `router.back()` para regresar. Todo forma parte del mismo proyecto Expo.
 
 ---
 
 ### Práctica 20. Primer Stack
 
-Cread una aplicación de ejemplo con una pantalla **HomeScreen** que permita navegar a una segunda pantalla y regresar. Organizad ambas dentro de `src/app/stack/p20/` e incluid un enlace a `/stack/p20` desde el índice general de prácticas.
+Creo una pantalla **HomeScreen** que permite navegar a una segunda pantalla (`Profile`) y volver. Las dos están en `src/app/stack/p20/`, y desde el índice general añadí un enlace a `/stack/p20`.
 
-**Comprobad:** al abrir el ejercicio, la cabecera muestra el título elegido; al pulsar el control se abre la siguiente pantalla; la acción de volver regresa al origen. No debéis modificar `src/app/index.tsx` para convertirlo en HomeScreen.
+**Lo que comprobé:** al abrir el ejercicio, la cabecera muestra el título que elegí; al pulsar el botón se abre la siguiente pantalla; y la acción de volver regresa al origen. No convertí `src/app/index.tsx` en HomeScreen para no romper el índice.
 
 
 ![](./imagenes/practica20-1.png)
@@ -682,22 +699,22 @@ Cread una aplicación de ejemplo con una pantalla **HomeScreen** que permita nav
 
 ### Cambiar de pantalla y pasar parámetros
 
-Con Expo Router utilizaremos `router.push` para navegar y podremos pasar parámetros mediante el objeto `params` o una ruta válida:
+Con Expo Router navego con `router.push` y paso parámetros en el objeto `params`. En la HomeScreen envío un nombre de usuario a la pantalla `CambiarPantalla`:
 
 ```tsx
 import { router } from 'expo-router';
-router.push({ pathname: '/stack/p21/tercera', params: { userName: 'Aquilino' } });
+router.push({ pathname: '/stack/p20/CambiarPantalla', params: { username: 'Atteneri' } });
 ```
 
-En la pantalla de destino recuperamos el dato mediante `useLocalSearchParams`:
+En la pantalla de destino recupero el dato con `useLocalSearchParams`:
 
 ```tsx
 import { useLocalSearchParams } from 'expo-router';
-const { userName } = useLocalSearchParams<{ userName?: string }>();
-// <Text>Hola, {userName ?? 'invitado'}</Text>
+const { username } = useLocalSearchParams<{ username?: string }>();
+// <Text>Hola, {username ?? 'invitado'}</Text>
 ```
 
-Los parámetros de ruta se reciben como texto (o conjuntos de textos); si necesitáis números, convertidlos de manera explícita.
+Los parámetros de ruta llegan como texto; si necesito un número, lo convierto yo de forma explícita.
 
 ![](./imagenes/practica20-2.png)
 
@@ -708,17 +725,19 @@ Los parámetros de ruta se reciben como texto (o conjuntos de textos); si necesi
 
 ### Tipado de rutas y pantallas
 
-TypeScript ayuda a detectar errores al nombrar rutas y parámetros. Expo Router genera tipos para las rutas del proyecto, . No es necesario definir un `RootStackParamList` manual para estas rutas.
+TypeScript ayuda a detectar errores al escribir rutas y parámetros. Como en `app.json` tengo activado `"typedRoutes": true`, Expo Router genera los tipos de las rutas del proyecto, y por eso no necesito definir un `RootStackParamList` a mano. Esta parte la pruebo en la pantalla `Tipado` de la práctica 20.
 
-Organizad el ejercicio en `src/app/stack/p21/` con tres archivos de pantalla (`index.tsx`, `segunda.tsx`, `tercera.tsx`) y un `_layout.tsx` de Stack. En la tercera pantalla deberá mostrarse el valor `userName` recibido.
+Para la siguiente práctica creo su propia carpeta, `src/app/practica21/`, con las pantallas `index.tsx`, `Segunda.tsx`, `Tercera.tsx` y `Cuarta.tsx` y un `_layout.tsx` de Stack. En la tercera pantalla muestro el valor `usuario` que recibe.
+
+![](./imagenes/practica20-4.png)
+
+![](./imagenes/practica20-5.png)
 
 ---
 
 ### Práctica 21. Stack con tres pantallas
 
-Reproducid el ejemplo del documento con tres pantallas y controles para navegar entre ellas. Desde la primera, abrid la segunda y la tercera; al navegar a la tercera, enviad un nombre de usuario y mostradlo al recibirlo.
-
-Utilizad `router.push()` y `useLocalSearchParams()` según se ha explicado. Comprobad también el botón de regreso de Android y la cabecera del navegador. Conservad el ejercicio anterior en su propia carpeta.
+Monto tres pantallas con botones para navegar entre ellas. En la primera escribo un nombre de usuario y puedo abrir la segunda o la tercera; al ir a la tercera le envío ese nombre con `router.push()` y ella lo recupera con `useLocalSearchParams()` y lo muestra. Añadí una cuarta pantalla para probar las opciones de la cabecera. También probé el botón de regreso de Android y la cabecera del navegador. El ejercicio anterior se queda en su propia carpeta.
 
 ![](./imagenes/practica21.png)
 
@@ -733,10 +752,10 @@ Utilizad `router.push()` y `useLocalSearchParams()` según se ha explicado. Comp
 
 ### Opciones de Stack Navigation
 
-Las opciones de cabecera se configuran mediante `options` o `screenOptions` en `<Stack.Screen />`. Por ejemplo:
+Las opciones de la cabecera se configuran con `options` o `screenOptions` en `<Stack.Screen />`. En la cuarta pantalla de la práctica 21 uso:
 
 ```tsx
-<Stack.Screen name="index" options={{
+<Stack.Screen name="Cuarta" options={{
   title: 'Mi nombre', headerTitleAlign: 'center',
   headerStyle: { backgroundColor: '#216c76' },
   headerTintColor: '#fff',
@@ -744,7 +763,7 @@ Las opciones de cabecera se configuran mediante `options` o `screenOptions` en `
 }} />
 ```
 
-`headerBackVisible: false` oculta la representación habitual del botón de retroceso; **no desactiva necesariamente todos los gestos ni la navegación del sistema**. Para modificar el comportamiento completo hay opciones adicionales, pero no son necesarias para reproducir el ejercicio.
+Ojo: `headerBackVisible: false` solo oculta la flecha de retroceso; **no desactiva necesariamente los gestos ni la navegación del sistema**. Para cambiar el comportamiento completo existen más opciones, pero no las necesito para este ejercicio.
 
 ![](./imagenes/practica21-4.png)
 
@@ -754,7 +773,7 @@ Las opciones de cabecera se configuran mediante `options` o `screenOptions` en `
 
 ### Práctica 22. Personalizar la cabecera
 
-Cread un Stack de dos pantallas, cambiad el color de fondo de la cabecera, mostrad el título en blanco y centrado, utilizad vuestro nombre como título y ocultad el botón visual de regreso. Comparad el comportamiento al volver con los gestos de Android.
+Creo un Stack de dos pantallas y personalizo la cabecera: fondo `#216c76`, título en blanco y centrado, mi nombre como título y el botón visual de regreso oculto. Además le puse a la derecha un botón «saludo» que lanza una alerta. Después comparo qué pasa al volver: sin flecha, sigo pudiendo regresar con el botón de la pantalla (`router.back()`) o con el gesto de Android.
 
 ![](./imagenes/practica22.png)
 
@@ -767,7 +786,7 @@ Cread un Stack de dos pantallas, cambiad el color de fondo de la cabecera, mostr
 
 ## Contexto con React Native y navegación
 
-`Context` permite compartir información entre componentes sin pasarla por todas las capas mediante props. Un proveedor envuelve las pantallas que necesitan acceder a ese estado; en Expo Router puede situarse dentro del `_layout.tsx` del ejercicio.
+`Context` sirve para compartir información entre componentes sin pasarla por todas las capas con props. Un proveedor envuelve las pantallas que necesitan ese estado, y en Expo Router lo coloco dentro del `_layout.tsx` del ejercicio.
 
 ```tsx
 import { createContext, useContext, useState } from 'react';
@@ -781,7 +800,7 @@ export function useTareas() {
 }
 ```
 
-El proveedor tendrá el `useState` del listado, para que los cambios realizados desde una pantalla puedan verse en otra.
+El proveedor lleva el `useState` del listado, así los cambios que hago en una pantalla se ven en la otra.
 
 ![](./imagenes/practica22-3.png)
 
@@ -789,9 +808,12 @@ El proveedor tendrá el `useState` del listado, para que los cambios realizados 
 
 ---
 
+
 ### Práctica 23. Lista de tareas
 
-Construid dos pantallas: listado (`FlatList`) y edición/creación. Debe ser posible **añadir, marcar como completada, editar y eliminar** tareas. Representad las tareas completadas con texto tachado e icono diferente. Generad identificadores y compartid el estado a través de un Context, sin perderlo al navegar entre las dos pantallas.
+Construyo dos pantallas: el listado (`FlatList`) y la de edición/creación. Se pueden **añadir, marcar como completadas, editar y eliminar** tareas. Las completadas se ven con el texto tachado y un icono distinto (✅ en lugar de ⬜). Para editar paso el `id` de la tarea como parámetro de ruta; si entro desde «Nueva Tarea» no hay `id` y la pantalla crea una tarea con el siguiente identificador libre. Si el texto está vacío, no guardo.
+
+El estado vive en un Context en el `_layout.tsx` de la práctica 23, así no se pierde al moverme entre las dos pantallas.
 
 ![](./imagenes/practica23.png)
 
@@ -809,25 +831,25 @@ Construid dos pantallas: listado (`FlatList`) y edición/creación. Debe ser pos
 
 ## Drawer Navigation
 
-Un navegador Drawer muestra un menú lateral. Para trabajar con Expo Router utilizaremos el navegador Drawer compatible con el SDK del proyecto. **Antes de instalar dependencias, consultad la documentación de la versión que estéis utilizando:** https://docs.expo.dev/router/advanced/drawer/ .
+Un navegador Drawer muestra un menú lateral. En Expo Router uso el Drawer compatible con el SDK del proyecto. **Antes de instalar nada consulté la documentación de mi versión:** https://docs.expo.dev/router/advanced/drawer/ .
 
-En versiones actuales de Expo Router, la instalación en Android requiere normalmente las bibliotecas de animación y gestos compatibles:
+En las versiones actuales de Expo Router, el Drawer en Android necesita las bibliotecas de animación y gestos, que instalo con:
 
 ```bash
 npx expo install react-native-reanimated react-native-worklets react-native-gesture-handler
 ```
 
-No instaléis bibliotecas que requieran cambios manuales en Gradle para estas prácticas. Si vuestra versión indica un procedimiento distinto, seguid la documentación de esa versión.
+No instalo bibliotecas que obliguen a cambiar Gradle a mano en estas prácticas.
 
 ---
 
 
 ### Layout Drawer en Expo Router
 
-Una carpeta con un `_layout.tsx` propio puede definir sus opciones de menú:
+Una carpeta con su propio `_layout.tsx` define sus opciones de menú:
 
 ```tsx
-// src/app/drawer/p24/_layout.tsx
+// src/app/practica23/drawer/_layout.tsx
 import { Drawer } from 'expo-router/drawer';
 export default function Layout() {
   return (
@@ -839,7 +861,7 @@ export default function Layout() {
 }
 ```
 
-Los archivos `index.tsx` y `about.tsx` deben existir dentro de esa carpeta. El Drawer del ejercicio se abre desde el índice principal mediante un enlace a `/drawer/p24`.
+Los archivos `index.tsx` y `About.tsx` tienen que existir dentro de esa carpeta. Este Drawer se abre desde la pantalla principal de la práctica 23.
 
 ![](./imagenes/practica23-5.png)
 
@@ -850,7 +872,7 @@ Los archivos `index.tsx` y `about.tsx` deben existir dentro de esa carpeta. El D
 
 ### Combinar Drawer con Stack
 
-Un elemento del Drawer puede abrir un conjunto de pantallas gestionadas por Stack. Para mantener separados los patrones, cread subcarpetas con sus propios layouts. Así el menú lateral y la navegación hacia pantallas de detalle pueden coexistir.
+Un elemento del Drawer puede abrir un conjunto de pantallas gestionadas por un Stack. Para mantener los patrones separados creo subcarpetas con sus propios layouts: así conviven el menú lateral y la navegación a las pantallas de detalle. Como el Drawer oculta su cabecera para la opción «Tareas» (`headerShown: false`), el Stack pone la suya y le añado un botón de menú que abre el Drawer con `navigation.toggleDrawer()`.
 
 ![](./imagenes/practica23-7.png)
 
@@ -858,7 +880,7 @@ Un elemento del Drawer puede abrir un conjunto de pantallas gestionadas por Stac
 
 ### Práctica 24. Drawer con tareas y «About»
 
-Implementad lo siguiente: el Drawer tendrá una opción para acceder a un Stack con la pantalla de tareas y sus detalles, y otra opción **AboutScreen** con información personal (nombre, curso, etc.). Podéis reutilizar el contexto y la interfaz de la práctica 23 sin eliminar aquella práctica.
+El Drawer tiene una opción que lleva a un Stack con la pantalla de tareas y su edición, y otra opción **About** con mi información personal (nombre y curso). Reutilizo el contexto y la interfaz de la práctica 23 sin borrar aquella práctica: la pantalla de la lista mira en qué ruta está (`practica23` o `practica24`) para saber a qué carpeta navegar.
 
 ![](./imagenes/practica24.png)
 
@@ -866,23 +888,38 @@ Implementad lo siguiente: el Drawer tendrá una opción para acceder a un Stack 
 
 ![](./imagenes/practica24-2.png)
 
+#### Que la app gire con el teléfono
+
+Al probar el Drawer quise girar el emulador y la app no se movía. En Expo, si `app.json` tiene `"orientation": "portrait"`, la app ignora el giro físico del teléfono, y la plantilla lo trae así.
+
+1. Abro el archivo `app.json` en la raíz de mi proyecto.
+2. Busco la línea `"orientation": "portrait"` y la cambio por `"default"`:
+
+```json
+"orientation": "default",
+```
+
+3. Guardo y recargo la app (si no lo coge, paro el servidor y vuelvo a lanzar `npx expo start`) y giro el emulador otra vez.
+
+Con `"default"` la app admite tanto vertical como horizontal; si quisiera fijarla en un solo modo usaría `"portrait"` o `"landscape"`. En el layout de esta práctica el Drawer cambia de tipo según el ancho (`drawerType: width >= 768 ? 'permanent' : 'front'`), así que en pantallas anchas el menú se queda fijo en vez de ocultarse.
+
 ---
 
 
 ### Opciones de Drawer Navigation
 
-Las opciones de `Drawer` se configuran con `screenOptions` y `options`. Podéis modificar el ancho, el fondo, la cabecera, el texto de las opciones y el elemento seleccionado.
+Las opciones de `Drawer` se configuran con `screenOptions` y `options`. Así puedo cambiar el ancho, el fondo, la cabecera, el texto de las opciones y el elemento seleccionado. En mi práctica 24 uso un ancho de 250 y un fondo claro verdoso:
 
 ```tsx
 <Drawer screenOptions={{
   drawerStyle: { width: 250, backgroundColor: '#f3f8f7' },
-  drawerActiveTintColor: '#0b776a',
+  drawerActiveTintColor: '#00776a',
   headerTintColor: '#fff',
-  headerStyle: { backgroundColor: '#0b776a' },
+  headerStyle: { backgroundColor: '#00776a' },
 }} />
 ```
 
-Consultad los nombres de las propiedades en la documentación actual de React Navigation cuando necesitéis personalizaciones no mostradas aquí.
+Cuando necesito una personalización que no sale aquí, miro el nombre de la propiedad en la documentación actual de React Navigation.
 
 ![](./imagenes/practica24-3.png)
 
@@ -892,10 +929,12 @@ Consultad los nombres de las propiedades en la documentación actual de React Na
 
 ### Práctica 25. Personalización y orientación del Drawer
 
-Reproducid el ejemplo anterior y **girad el emulador de Android Studio** para comprobar si el menú permanece visible al cambiar la orientación. Modificad el color de fondo del menú lateral y configurad una anchura de **200** mediante `drawerStyle: { width: 200 }`.
+Parto del ejemplo anterior y **giro el emulador de Android Studio** para ver si el menú sigue visible al cambiar la orientación. Cambio el color de fondo del menú lateral (`#e0f2f1`) y fijo la anchura en **200** con `drawerStyle: { width: 200 }`.
 
-Explorad también la opción `drawerContent`: personalizad su contenido y comparad el comportamiento del menú con y sin esa propiedad. Si creáis vuestro propio contenido, debéis incluir enlaces funcionales a las pantallas (podéis utilizar `DrawerItemList` y las propiedades recibidas por `drawerContent`). **Observad y explicad** qué ocurre con los enlaces cuando el contenido predeterminado se sustituye por uno personalizado.
+Después pruebo la opción `drawerContent` y comparo el menú con y sin ella. **Lo que observo:** en cuanto sustituyo el contenido predeterminado por uno mío, el Drawer deja de generar solo la lista de enlaces a las pantallas, y lo único que aparece es lo que dibujo yo. Por eso añado cada enlace a mano con `props.navigation.navigate(...)`: «Tareas», «About» y un «← Volver a Práctica 24». Si prefiriera conservar los enlaces automáticos, tendría que pintar `DrawerItemList` con las propiedades que recibe `drawerContent`.
 
-Guardad esta versión sin eliminar la práctica 24. En el README incorporad capturas en vertical y horizontal.
+Esta versión la guardo en `src/app/practica25/` sin eliminar la práctica 24.
+
+![](./imagenes/practica25.png)
 
 ---
