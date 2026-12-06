@@ -938,3 +938,65 @@ Esta versión la guardo en `src/app/practica25/` sin eliminar la práctica 24.
 ![](./imagenes/practica25.png)
 
 ---
+
+### Práctica 26. Aplicación de mascotas
+
+Reproducid el ejercicio de mascotas utilizando Drawer y una lista. La pantalla de listado mostrará mascotas; al pulsar una, se abrirá su ficha de detalle con los datos correspondientes. Organizar las rutas de detalle mediante identificadores evita crear un archivo distinto por cada mascota.
+
+Podéis crear `src/app/drawer/p26/` para esta práctica y aprovechar componentes `MascotaCard` o `MascotaDetalle` definidos en `src/components/`. El ejercicio debe permanecer accesible desde el índice general.
+
+![](./imagenes/practica26.png)
+
+![](./imagenes/practica26-1.png)
+
+![](./imagenes/practica26-2.png)
+
+![](./imagenes/practica26-3.png)
+
+---
+
+
+## Tab Navigation
+
+Las pestañas permiten cambiar entre pantallas principales sin tener que volver constantemente a un menú anterior. Con Expo Router se define un layout `Tabs` en la carpeta de rutas del ejercicio:
+
+```tsx
+import { Tabs } from 'expo-router';
+export default function Layout() {
+  return <Tabs>
+    <Tabs.Screen name="index" options={{ title: 'Inicio' }} />
+    <Tabs.Screen name="perfil" options={{ title: 'Perfil' }} />
+  </Tabs>;
+}
+```
+
+Cada nombre se corresponde con un archivo existente, `index.tsx` y `perfil.tsx`. Podéis añadir iconos a las pestañas mediante `tabBarIcon` y `@expo/vector-icons`.
+
+![](./imagenes/practica26-4.png)
+
+![](./imagenes/practica26-5.png)
+
+---
+
+### Práctica 27. Tabs combinadas con Stack
+
+Implementad una combinación de pestañas y navegación Stack. Al pulsar una pestaña se abrirá su sección; desde una pantalla de la sección podréis entrar en un detalle y volver sin modificar el resto de pestañas.
+
+Organizad el conjunto dentro de una carpeta del propio ejercicio (por ejemplo, `src/app/tabs/p27/`), utilizando layouts anidados cuando sea necesario.
+
+## Accediendo a APIs
+
+Una API web permite solicitar datos a un servidor. En React Native con Expo utilizamos `fetch` con `async/await`; normalmente convertimos la respuesta a JSON. Comprobad `response.ok` y tratad los errores:
+
+```tsx
+async function cargarPokemon() {
+  const respuesta = await fetch('https://pokeapi.co/api/v2/pokemon/pikachu');
+  if (!respuesta.ok) throw new Error('No se pudieron obtener los datos');
+  const pokemon = await respuesta.json();
+  return pokemon;
+}
+```
+
+Una petición debe mostrar estados de carga, error y resultado. Para representar listas extensas es adecuado `FlatList`.
+
+---

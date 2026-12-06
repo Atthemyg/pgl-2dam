@@ -36,13 +36,6 @@ export default function PrimeraPantalla() {
           }
         />
       </View>
-      <View style={styles.boton}>
-        <Button
-          title="Ir a Cuarta Pantalla (Sin flecha atrás)"
-          color="#216c76"
-          onPress={() => router.push('/practica21/Cuarta')}
-        />
-      </View>
 
     </View>
   );

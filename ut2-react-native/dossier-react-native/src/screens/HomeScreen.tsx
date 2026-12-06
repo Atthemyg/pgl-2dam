@@ -1,18 +1,9 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { Link, useRouter } from 'expo-router';
+import { Link } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 
 export default function HomeScreen() {
-    const router = useRouter();
-
-    const irACambiarPantalla = () => {
-        router.push({
-            pathname: '/stack/p20/CambiarPantalla',
-            params: { username: 'Atteneri' },
-        });
-    };
-
     return (
         <View style={styles.contenedor}>
             <View style={styles.tarjeta}>
@@ -30,21 +21,6 @@ export default function HomeScreen() {
                 <Link href="/stack/p20/Profile" asChild>
                     <TouchableOpacity style={styles.boton}>
                         <Text style={styles.textoBoton}>Ir a Profile</Text>
-                        <Ionicons name="arrow-forward-outline" size={20} color="#ffffff" />
-                    </TouchableOpacity>
-                </Link>
-
-                <TouchableOpacity
-                    style={[styles.boton, styles.botonSecundario]}
-                    onPress={irACambiarPantalla}
-                >
-                    <Text style={styles.textoBoton}>Ir a Cambiar Pantalla</Text>
-                    <Ionicons name="arrow-forward-outline" size={20} color="#ffffff" />
-                </TouchableOpacity>
-
-                <Link href="/stack/p20/Tipado" asChild>
-                    <TouchableOpacity style={styles.botonTipado}>
-                        <Text style={styles.textoBoton}>Ir a Tipado</Text>
                         <Ionicons name="arrow-forward-outline" size={20} color="#ffffff" />
                     </TouchableOpacity>
                 </Link>
@@ -97,20 +73,6 @@ const styles = StyleSheet.create({
         gap: 8,
         width: '100%',
         marginBottom: 12,
-    },
-    botonSecundario: {
-        backgroundColor: '#6f42c1',
-    },
-    botonTipado: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: '#0dcaf0',
-        paddingVertical: 12,
-        paddingHorizontal: 20,
-        borderRadius: 8,
-        gap: 8,
-        width: '100%',
     },
     textoBoton: {
         color: '#ffffff',

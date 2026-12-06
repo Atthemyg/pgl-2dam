@@ -1,6 +1,5 @@
 import React, { createContext, useContext, useState } from 'react';
-import { Drawer } from 'expo-router/drawer';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { Stack } from 'expo-router';
 
 export interface Tarea {
   id: number;
@@ -25,37 +24,16 @@ export function useTareas() {
 
 export default function Practica23Layout() {
   const [tareas, setTareas] = useState<Tarea[]>([
-    { id: 1, texto: 'Configurar Drawer y Stack', completada: true },
-    { id: 2, texto: 'Crear subcarpeta de tareas', completada: false },
+    { id: 1, texto: 'Repasar Expo Router', completada: true },
+    { id: 2, texto: 'Implementar Context', completada: false },
   ]);
 
   return (
     <TareasContext.Provider value={{ tareas, setTareas }}>
-      <GestureHandlerRootView style={{ flex: 1 }}>
-        <Drawer>
-          <Drawer.Screen
-            name="index"
-            options={{
-              drawerLabel: 'Inicio',
-              title: 'Práctica 23',
-            }}
-          />
-          <Drawer.Screen
-            name="tareas"
-            options={{
-              drawerLabel: 'Tareas',
-              headerShown: false,
-            }}
-          />
-          <Drawer.Screen
-            name="drawer"
-            options={{
-              drawerLabel: 'Drawer',
-              headerShown: false,
-            }}
-          />
-        </Drawer>
-      </GestureHandlerRootView>
+      <Stack>
+        <Stack.Screen name="index" options={{ title: 'Lista de Tareas' }} />
+        <Stack.Screen name="EdicionTarea" options={{ title: 'Editar Tarea' }} />
+      </Stack>
     </TareasContext.Provider>
   );
 }

@@ -18,14 +18,6 @@ export default function P20StackLayout() {
                 name="Profile"
                 options={{ title: 'Segunda Pantalla' }}
             />
-            <Stack.Screen
-                name="CambiarPantalla"
-                options={{ title: 'Cambiar Pantalla' }}
-            />
-            <Stack.Screen
-                name="Tipado"
-                options={{ title: 'Tipado' }}
-            />
         </Stack>
     );
 }

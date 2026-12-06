@@ -13,16 +13,6 @@ export default function Practica21Layout() {
       <Stack.Screen name="Segunda" options={{ title: 'Pantalla 2' }} />
       <Stack.Screen name="Tercera" options={{ title: 'Pantalla 3: Perfil' }} />
       
-      <Stack.Screen
-        name="Cuarta"
-        options={{
-          title: 'Mi nombre',
-          headerTitleAlign: 'center',
-          headerStyle: { backgroundColor: '#216c76' },
-          headerTintColor: '#fff',
-          headerBackVisible: false,
-        }}
-      />
     </Stack>
   );
 }

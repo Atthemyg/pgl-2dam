@@ -28,6 +28,7 @@ export default function Index() {
       <Link href="/practica23">Práctica 23</Link>
       <Link href="/practica24/tareas">Práctica 24</Link>
       <Link href="/practica25">Práctica 25</Link>
+      <Link href="/practica26">Práctica 26</Link>
     </ScrollView>
   );
 }

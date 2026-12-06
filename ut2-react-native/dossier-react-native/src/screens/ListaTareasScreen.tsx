@@ -14,12 +14,11 @@ export default function ListaTareasScreen() {
   const { tareas, setTareas } = useTareas();
   const router = useRouter();
   const pathname = usePathname();
-
-    const basePractica = pathname.includes('practica25')
-    ? '/practica25'
+  const rutaEdicion = pathname.includes('practica25')
+    ? '/practica25/tareas/EdicionTarea'
     : pathname.includes('practica24')
-      ? '/practica24'
-      : '/practica23';
+      ? '/practica24/tareas/EdicionTarea'
+      : '/practica23/EdicionTarea';
 
   const alternarCompletada = (id: number) => {
     setTareas(
@@ -61,7 +60,7 @@ export default function ListaTareasScreen() {
               <TouchableOpacity
                 onPress={() =>
                   router.push({
-                    pathname: `${basePractica}/tareas/EdicionTarea` as any,
+                    pathname: rutaEdicion as any,
                     params: { id: item.id.toString() },
                   })
                 }
@@ -80,7 +79,7 @@ export default function ListaTareasScreen() {
       <Button
         title="Nueva Tarea"
         onPress={() =>
-          router.push(`${basePractica}/tareas/EdicionTarea` as any)
+          router.push(rutaEdicion as any)
         }
       />
     </View>
