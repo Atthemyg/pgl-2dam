@@ -1129,3 +1129,332 @@ Si la fuente RSS elegida no responde o bloquea las peticiones, elegid otra fuent
 ![](./imagenes/practica31.png)
 
 ![](./imagenes/practica31-2.png)
+
+---
+
+## Bases de datos: SQLite y TypeORM
+
+Para realizar las prácticas de bases de datos utilizaremos **`expo-sqlite` y SQL**, compatibles con el proyecto Expo. Trabajaremos con tablas, operaciones CRUD, claves externas, relaciones y transacciones.
+
+---
+
+
+### Preparación de SQLite en Expo
+
+```bash
+npx expo install expo-sqlite
+```
+
+SQLite guarda tablas y registros de manera local. Crearemos la base al iniciar la aplicación o al entrar en el primer ejercicio de persistencia. Usad nombres de tablas distintos para los bloques de personas, tienda y propietarios/casas.
+
+```tsx
+import * as SQLite from 'expo-sqlite';
+const db = await SQLite.openDatabaseAsync('dossier.db');
+await db.execAsync(`
+  PRAGMA foreign_keys = ON;
+  CREATE TABLE IF NOT EXISTS personas (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT NOT NULL
+  );
+`);
+```
+
+`execAsync` resulta útil para sentencias SQL estáticas de preparación. **Los datos del usuario deben incluirse con parámetros en `runAsync`, `getFirstAsync` o `getAllAsync`**, no concatenando cadenas SQL.
+
+---
+
+
+### Crear registros con SQLite
+
+`runAsync` ejecuta operaciones como `INSERT`, `UPDATE` y `DELETE`. Podemos recuperar el último identificador insertado desde el resultado:
+
+```tsx
+const resultado = await db.runAsync(
+  'INSERT INTO personas (nombre) VALUES (?)', 'Alicia'
+);
+console.log(resultado.lastInsertRowId);
+```
+
+El equivalente de crear y guardar una entidad de TypeORM es construir el registro mediante una sentencia `INSERT` y sus parámetros. El código de persistencia debería ubicarse en `src/db/` para separarlo de la pantalla.
+
+---
+
+
+### Consultar y mostrar registros
+
+`getAllAsync` devuelve todos los registros de una consulta y `getFirstAsync` devuelve el primero o `null`. Las respuestas pueden tiparse con TypeScript:
+
+```tsx
+type Persona = { id: number; nombre: string };
+const personas = await db.getAllAsync<Persona>('SELECT id, nombre FROM personas ORDER BY id');
+```
+
+Mostrad los datos con `FlatList` y utilizad el identificador como `keyExtractor`. Después de guardar un registro, volved a consultar la base o actualizad el estado local para reflejar el cambio.
+
+---
+
+
+### Práctica 32. Guardar personas
+
+Implementad el alta de personas. Preparad la tabla, cread un formulario y almacenad los registros con `runAsync`. Comprobad que aparecen en la base de datos y que no se duplican tablas al volver a entrar en la pantalla.
+
+![](./imagenes/practica32.png)
+
+---
+
+### Práctica 33. Recuperar personas
+
+Ampliad el trabajo anterior para recuperar y listar los registros guardados. Utilizad `getAllAsync`, `FlatList` y una función de actualización tras insertar nuevos datos. Ambas prácticas deberán seguir siendo accesibles desde el índice general.
+
+![](./imagenes/practica33.png)
+
+---
+
+### Búsquedas: equivalencia con `find`
+
+El método `find` de TypeORM se sustituye por una consulta `SELECT`. Para buscar una única fila por identificador:
+
+```tsx
+const persona = await db.getFirstAsync<{ id: number; nombre: string }>(
+  'SELECT id, nombre FROM personas WHERE id = ?', 1
+);
+```
+
+Con `WHERE` filtramos; con `ORDER BY` ordenamos; y con `LIMIT` restringimos el número de resultados. Utilizad **parámetros** para valores de búsqueda como nombres o precios. Los nombres de columnas y el sentido de ordenación deben elegirse a partir de opciones controladas por el programa, no interpolarse directamente desde un `TextInput`.
+
+
+---
+
+
+### Entidades, columnas y tipos de datos
+
+En TypeORM se describen entidades mediante decoradores. En Expo SQLite creamos tablas SQL con sus columnas y restricciones. Tipos comunes: `INTEGER`, `REAL`, `TEXT` y `BLOB`. Los booleanos se representan habitualmente como `0` y `1`.
+
+```sql
+CREATE TABLE IF NOT EXISTS productos (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nombre TEXT NOT NULL,
+  precio REAL NOT NULL,
+  stock INTEGER NOT NULL DEFAULT 0,
+  descontinuado INTEGER NOT NULL DEFAULT 0
+);
+```
+
+### Práctica 34. Tienda de productos
+
+Cread una aplicación de tienda dentro del ejercicio con pestañas: en una pestaña se introducen productos alimentarios (`nombre`, `precio`, `stock` y `descontinuado`); en la otra se consulta la lista aplicando filtros de subcadena del nombre, precio mínimo y máximo, y un `Switch` para ordenar por nombre de forma ascendente. Guardad los productos en SQLite y consultadlos con `SELECT` parametrizados.
+
+![](./imagenes/practica34.png)
+
+![](./imagenes/practica34-1.png)
+
+![](./imagenes/practica34-2.png)
+
+![](./imagenes/practica34-3.png)
+
+---
+
+## Relaciones
+
+### Relación 1:N y N:1
+
+Una categoría puede tener muchos productos, pero un producto pertenece a una categoría. En SQL se representa guardando el identificador de la categoría en cada producto:
+
+```sql
+CREATE TABLE IF NOT EXISTS categorias (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nombre TEXT NOT NULL UNIQUE
+);
+-- Si la tabla productos se crea desde cero, añadid:
+-- categoria_id INTEGER REFERENCES categorias(id)
+```
+
+**Atención:** si ya creasteis `productos` en la práctica 34, no la eliminéis para continuar: incorporad `categoria_id` mediante una migración controlada (`ALTER TABLE` cuando proceda) o preparad la estructura definitiva antes de comenzar estas prácticas. Activad `PRAGMA foreign_keys = ON` en la conexión.
+
+---
+
+
+### Guardar relaciones 1:N
+
+En un formulario de producto, mostrad un selector con categorías almacenadas y guardad el identificador elegido en `productos.categoria_id`. Al recuperar productos, un `JOIN` puede obtener también el nombre de la categoría.
+
+---
+
+### Práctica 35. Crear categorías
+
+Ampliad la tienda añadiendo una pestaña para registrar categorías. Guardadlas en la tabla `categorias` y comprobad que se pueden recuperar.
+
+![](./imagenes/practica35.png)
+
+---
+
+### Práctica 36. Asignar categorías a productos
+
+Modificad el formulario de creación de productos para seleccionar una categoría existente y almacenar su referencia. Comprobad que el producto queda asociado correctamente. Mantened las pestañas y funciones de la práctica 34.
+
+![](./imagenes/practica36.png)
+
+![](./imagenes/practica36-1.png)
+
+---
+
+### Consultar categorías con sus productos
+
+Podéis recuperar una categoría y los productos asociados con una sentencia de este tipo:
+
+```sql
+SELECT p.id, p.nombre, p.precio, c.nombre AS categoria
+FROM productos AS p
+JOIN categorias AS c ON c.id = p.categoria_id
+ORDER BY c.nombre, p.nombre;
+```
+
+### Práctica 37. Mostrar las categorías
+
+Añadid una pestaña que presente todas las categorías en una `FlatList`. Debajo de cada una, mostrad los productos relacionados; para comprobar los datos durante el desarrollo, podéis utilizar `JSON.stringify()` para representar temporalmente sus datos. No cambiéis el diseño de los formularios anteriores para resolver esta práctica.
+
+![](./imagenes/practica37.png)
+
+![](./imagenes/practica37-1.png)
+
+---
+
+
+### Relaciones N:M (equivalencia con `@ManyToMany`)
+
+Una persona propietaria puede tener varias casas y una casa puede pertenecer a varias personas. En SQLite se necesita una tabla intermedia con las claves de ambas entidades:
+
+```sql
+CREATE TABLE IF NOT EXISTS propietarios (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nombre TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS casas (
+  referencia_catastral TEXT PRIMARY KEY,
+  direccion TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS propietarios_casas (
+  propietario_id INTEGER NOT NULL,
+  casa_ref TEXT NOT NULL,
+  PRIMARY KEY (propietario_id, casa_ref),
+  FOREIGN KEY (propietario_id) REFERENCES propietarios(id),
+  FOREIGN KEY (casa_ref) REFERENCES casas(referencia_catastral)
+);
+```
+
+La clave primaria compuesta evita guardar dos veces una misma asociación.
+
+
+---
+
+
+### ¿Cómo se utiliza una tabla intermedia?
+
+Primero creamos personas propietarias y casas. Después relacionamos ambas insertando una fila con `propietario_id` y `casa_ref`. No guardamos una lista de casas dentro de una única celda de propietarios: cada asociación es una fila independiente.
+
+```tsx
+await db.runAsync(
+  'INSERT INTO propietarios_casas (propietario_id, casa_ref) VALUES (?, ?)',
+  propietarioId, referencia
+);
+```
+
+Al utilizar claves externas, insertad primero los registros referenciados. Si una relación no existe, la aplicación debe ofrecer un mensaje adecuado y no guardar datos inválidos.
+
+---
+
+
+### Recuperar una relación N:M
+
+Para obtener las casas asociadas a una persona propietaria se utiliza una consulta `JOIN`:
+
+```sql
+SELECT c.*
+FROM casas AS c
+JOIN propietarios_casas AS pc
+  ON pc.casa_ref = c.referencia_catastral
+WHERE pc.propietario_id = ?;
+```
+
+Podéis integrar esta consulta en una función `obtenerCasasDePropietario(id: number)`. Devolved un array de objetos tipados para que la pantalla los muestre sin incluir sentencias SQL dentro del JSX.
+
+
+---
+
+
+### Práctica 38. Propietarios y casas
+
+Reproducid el ejercicio del dossier con pestañas para dar de alta personas propietarias, registrar casas y establecer asociaciones entre ambos. Añadid una lista de propietarios con sus casas, mostrando la información relacionada mediante `FlatList` y `JSON.stringify()` o una presentación equivalente. Todas las acciones deben guardarse en SQLite.
+
+![](./imagenes/practica38.png)
+
+![](./imagenes/practica38-1.png)
+
+![](./imagenes/practica38-2.png)
+
+![](./imagenes/practica38-3.png)
+
+![](./imagenes/practica38-4.png)
+
+---
+
+### Práctica 39. Eliminar asociaciones
+
+Añadid una pestaña con un campo para el identificador de propietario y otro para la referencia catastral de la casa. Al pulsar el botón de eliminación, borrad **solo la fila correspondiente de `propietarios_casas`**, sin borrar los datos de las entidades principales.
+
+```tsx
+await db.runAsync(
+  'DELETE FROM propietarios_casas WHERE propietario_id = ? AND casa_ref = ?',
+  propietarioId, referencia
+);
+```
+
+Comprobad que las demás asociaciones permanecen intactas.
+
+![](./imagenes/practica39.png)
+
+![](./imagenes/practica39-1.png)
+
+---
+
+
+## Transacciones
+
+Una transacción agrupa varias operaciones sobre la base de datos. Si una de ellas falla, deben revertirse todas para que no quede información guardada a medias.
+
+Para las operaciones de escritura relacionadas, Expo SQLite dispone de `withExclusiveTransactionAsync`, que proporciona un objeto `tx` para ejecutar todas las sentencias de la transacción:
+
+```tsx
+await db.withExclusiveTransactionAsync(async tx => {
+  for (const casa of casas) {
+    await tx.runAsync(
+      'INSERT INTO casas (referencia_catastral, direccion) VALUES (?, ?)',
+      casa.referencia_catastral, casa.direccion
+    );
+  }
+});
+```
+
+Si se produce un error durante el bucle, la transacción no se confirma. Comprobad cómo se manejan los registros repetidos (clave primaria) para mostrar al usuario un mensaje claro.
+
+### Práctica 40. Guardado transaccional
+
+Partiendo del ejercicio de propietarios y casas, implementad una función de acceso a datos denominada **`saveAtOnce(casas: Casa[])`**. Debe guardar un array de casas en una única transacción: o se guardan todas, o no se guarda ninguna. Preparad un caso correcto y otro que produzca un error controlado; verificad después el estado de la base de datos.
+
+
+---
+
+## Comprobación final y entrega del dossier
+
+Antes de la entrega definitiva, abrid el proyecto en el emulador de Android Studio y comprobad, desde el índice de prácticas, que los resultados anteriores siguen siendo accesibles. Revisad los errores de consola, la navegación, los formularios, los permisos y la persistencia de las bases de datos. Si una funcionalidad depende de una conexión o permiso, indicadlo en el `README.md`.
+
+**Repositorio único:** entregad el enlace al repositorio actualizado, junto con la documentación de todas las prácticas. Las entregas parciales, los commits descriptivos con fecha y el plazo definitivo son los publicados en el Aula Virtual.
+
+## Documentación oficial de consulta
+
+- [Expo: crear un proyecto](https://docs.expo.dev/get-started/create-a-project/)
+- [Expo: configurar el entorno Android](https://docs.expo.dev/get-started/set-up-your-environment/)
+- [Expo Router](https://docs.expo.dev/router/introduction/)
+- [Expo Router: Drawer](https://docs.expo.dev/router/advanced/drawer/)
+- [Expo SQLite](https://docs.expo.dev/versions/latest/sdk/sqlite/)
+- [React Native: componentes y estilos](https://reactnative.dev/docs/components-and-apis)
