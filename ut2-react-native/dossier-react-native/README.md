@@ -984,6 +984,13 @@ Implementad una combinación de pestañas y navegación Stack. Al pulsar una pes
 
 Organizad el conjunto dentro de una carpeta del propio ejercicio (por ejemplo, `src/app/tabs/p27/`), utilizando layouts anidados cuando sea necesario.
 
+![](./imagenes/practica27.png)
+
+![](./imagenes/practica27-1.png)
+
+![](./imagenes/practica27-2.png)
+
+
 ## Accediendo a APIs
 
 Una API web permite solicitar datos a un servidor. En React Native con Expo utilizamos `fetch` con `async/await`; normalmente convertimos la respuesta a JSON. Comprobad `response.ok` y tratad los errores:
@@ -1000,3 +1007,125 @@ async function cargarPokemon() {
 Una petición debe mostrar estados de carga, error y resultado. Para representar listas extensas es adecuado `FlatList`.
 
 ---
+
+### Práctica 28. Aplicación Pokémon
+
+Desarrollad una aplicación Pokémon utilizando datos de **PokeAPI**. Mostrad una lista de Pokémon con su nombre y, cuando sea posible, imagen; al seleccionar uno, mostrad una pantalla de detalle con información obtenida de la API. La pantalla debe manejar los estados de carga, ausencia de resultados y error de conexión.
+
+**Sugerencia de organización:** `src/api/pokemon.ts` para funciones HTTP, un componente de tarjeta reutilizable y las pantallas de lista y detalle dentro de una carpeta de rutas de la práctica 28. No es necesario instalar Axios: `fetch` ya está disponible.
+
+![](./imagenes/practica28.png)
+
+![](./imagenes/practica28-1.png)
+
+---
+
+## Permisos
+
+Las aplicaciones móviles deben solicitar autorización para determinadas funciones del dispositivo. Expo proporciona bibliotecas específicas, por ejemplo `expo-location` para geolocalización.
+
+```bash
+npx expo install expo-location
+```
+
+En Android la aplicación puede consultar el permiso en tiempo de ejecución. El usuario puede aceptarlo o rechazarlo; el código debe manejar ambos resultados. No pidáis permisos innecesarios antes de que la funcionalidad se utilice.
+
+
+---
+
+
+### Solicitar la ubicación actual
+
+```tsx
+import * as Location from 'expo-location';
+
+async function leerUbicacion() {
+  const permiso = await Location.requestForegroundPermissionsAsync();
+  if (permiso.status !== 'granted') return null;
+  return await Location.getCurrentPositionAsync({});
+}
+```
+
+La respuesta incluye coordenadas en `coords.latitude` y `coords.longitude`. El permiso en primer plano es suficiente para el ejercicio; **no necesitamos ubicación permanente en segundo plano**. Añadid un mensaje comprensible cuando el usuario rechace el permiso.
+
+
+---
+
+
+### Ubicación simulada con Android Studio
+
+El emulador permite probar el comportamiento sin desplazarse físicamente. Desde los controles ampliados del emulador, en el apartado de ubicación, podéis definir una posición simulada.
+
+### Práctica 29. Localización del dispositivo
+
+Cread una pantalla con un botón para solicitar el permiso de ubicación y otro para obtener las coordenadas actuales. Mostrad latitud y longitud en pantalla. Si el permiso se rechaza, informad al usuario; si el dispositivo no puede obtener la posición, mostrad un error. Comprobad el ejercicio con la posición simulada de Android Studio.
+
+![](./imagenes/practica29.png)
+
+![](./imagenes/practica29-1.png)
+
+![](./imagenes/practica29-2.png)
+
+![](./imagenes/practica29-3.png)
+
+---
+
+## Async Storage y WebView
+
+**AsyncStorage** permite almacenar pares clave/valor de forma persistente entre ejecuciones. No es una base de datos relacional ni está concebido para guardar secretos. Lo instalamos con:
+
+```bash
+npx expo install @react-native-async-storage/async-storage
+```
+
+```tsx
+import AsyncStorage from '@react-native-async-storage/async-storage';
+await AsyncStorage.setItem('usuario', JSON.stringify({ nombre: 'Ana' }));
+const texto = await AsyncStorage.getItem('usuario');
+const usuario = texto ? JSON.parse(texto) : null;
+```
+
+Como `getItem` y `setItem` son asíncronos, utilizad `await` y controlad posibles errores. Para objetos, convertid a JSON con `JSON.stringify` y recuperad con `JSON.parse`.
+
+### Práctica 30. Historial de ubicaciones
+
+**Ampliad la práctica 29** (permisos y localización). El botón de obtener ubicación deberá solicitar el permiso cuando sea necesario y guardar en AsyncStorage **latitud, longitud y timestamp**. Mostrad en un `Text` un mensaje que confirme qué posición se ha guardado.
+
+Añadid otro botón llamado **«Historial»**. Al pulsarlo, leed el array completo de posiciones almacenadas en AsyncStorage y mostradlo en pantalla. Recuperad el array existente con `getItem`, convertidlo con `JSON.parse`, añadid una nueva posición y guardad de nuevo la lista con `setItem`. No sustituyáis todo el historial por la última ubicación.
+
+**Comprobación:** guardad al menos dos posiciones simuladas desde Android Studio, cerrad y volved a abrir la aplicación, y comprobad que ambas continúan apareciendo en el historial.
+
+![](./imagenes/practica30.png)
+
+---
+
+### WebView
+
+`WebView` permite mostrar contenido web dentro de una pantalla nativa. En Expo se instala mediante:
+
+```bash
+npx expo install react-native-webview
+```
+
+```tsx
+import { WebView } from 'react-native-webview';
+export default function PaginaWebScreen() {
+  return <WebView source={{ uri: 'https://reactnative.dev/' }} style={{ flex: 1 }} />;
+}
+```
+
+Para mostrar HTML local puede emplearse `source={{ html: '<h1>Hola</h1>' }}`. Si obtenéis una fuente RSS o Atom, recordad que es XML: hay que **obtenerla y procesarla** antes de mostrar una lista de noticias. Una WebView no convierte automáticamente el XML en tarjetas.
+
+---
+
+### Práctica 31. Contenido web y noticias
+
+Reproducid el ejercicio del dossier relacionado con WebView y noticias RSS. Cargad una página web en una pantalla y, para la parte RSS, obtened una fuente válida, procesad sus elementos y mostrad títulos y enlaces en una lista. Al pulsar una noticia podéis mostrar su página utilizando WebView.
+
+Si la fuente RSS elegida no responde o bloquea las peticiones, elegid otra fuente RSS pública e indicadlo en el README. Para transformar XML en objetos JavaScript podéis utilizar una biblioteca compatible con Expo, instalada según la documentación de su versión.
+
+![](./imagenes/practica31-1.png)
+
+![](./imagenes/practica31.png)
+
+![](./imagenes/practica31-2.png)
