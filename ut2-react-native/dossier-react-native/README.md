@@ -1441,6 +1441,9 @@ Si se produce un error durante el bucle, la transacción no se confirma. Comprob
 
 Partiendo del ejercicio de propietarios y casas, implementad una función de acceso a datos denominada **`saveAtOnce(casas: Casa[])`**. Debe guardar un array de casas en una única transacción: o se guardan todas, o no se guarda ninguna. Preparad un caso correcto y otro que produzca un error controlado; verificad después el estado de la base de datos.
 
+![](./imagenes/practica40.png)
+
+![](./imagenes/practica40-1.png)
 
 ---
 

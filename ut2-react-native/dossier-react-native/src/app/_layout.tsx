@@ -43,6 +43,7 @@ export default function RootLayout() {
       <Stack.Screen name="practica37" options={{ headerShown: false }} />
       <Stack.Screen name="practica38" options={{ headerShown: false }} />
       <Stack.Screen name="practica39" options={{ headerShown: false }} />
+      <Stack.Screen name="practica40" options={{ headerShown: false }} />
     </Stack>
   );
 }
