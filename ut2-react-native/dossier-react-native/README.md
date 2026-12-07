@@ -1,10 +1,81 @@
 # Dossier de React Native con Expo y Android Studio
 
-**Atteneri Bravo Barroso** · 2.º DAM · Programación Multimedia y Dispositivos Móviles
+**Atteneri Bravo Barroso** · 2.º DAM · Programación multimedia y dispositivos móviles
 
-En este repositorio voy recogiendo las prácticas del bloque de React Native. Todas viven en **un único proyecto Expo** (`dossier-react-native`). No borro las anteriores al avanzar: cada ejercicio queda accesible desde un índice en la pantalla principal. Por cada práctica explico qué he hecho, qué problemas me han salido y en qué estado está.
+En este repositorio voy recogiendo las prácticas del bloque de React Native. Todas viven en **un único proyecto Expo** (`dossier-react-native`). Cada ejercicio queda accesible desde un índice en la pantalla principal. Por cada práctica explico qué he hecho y si me ha surgido algún problema. 
 
-> **PENDIENTE:** completar los comandos y revisar las capturas de cada práctica.
+La pantalla principal es un índice con una tarjeta por práctica. Las capturas de este README son del emulador de Android Studio y de la versión web de Expo en el navegador.
+
+## Estado del dossier
+
+Las 40 prácticas están hechas, y cada una tiene su apartado con la explicación y sus capturas. Los problemas que me he encontrado los cuento en la práctica donde han aparecido.
+
+| Práctica | Contenido | Ruta | Estado |
+|---|---|---|---|
+| 1 | Hola mundo | `/practica01` | Completada |
+| 2 | Contador con dos botones | `/practica02` | Completada |
+| 3 | `InicioScreen` y estilos separados | `/practica03` | Completada |
+| 4 | Tres cajas | `/practica04` | Completada |
+| 5 | Modificar `flex` dinámicamente | `/practica05` | Completada |
+| 6 | Sustituir los botones | `/practica06` | Completada |
+| 7 | Nombre y estilos personalizados | `/practica07` | Completada |
+| 8 | Círculos dinámicos | `/practica08` | Completada |
+| 9 | Distribución, alineación e imágenes | `/practica09` | Completada |
+| 9.1 | Imagen aleatoria | `/practica09` | Completada |
+| 10 | Calculadora | `/practica10` | Completada |
+| 11 | Hook personalizado para la calculadora | `/practica11` | Completada |
+| 12 | Color aleatorio con confirmación | `/practica12` | Completada |
+| 13 | Introducir el color | `/practica13` | Completada |
+| 14 | Borde activado por Switch | `/practica14` | Completada |
+| 15 | Completar el formulario | `/practica15` | Completada |
+| 16 | Lista de productos | `/practica16` | Completada |
+| 17 | Tarjetas para calcular el IMC | `/practica17` | Completada |
+| 18 | Diario de emociones | `/practica18` | Completada |
+| 19 | Insertar emoticonos en el texto | `/practica19` | Completada |
+| 20 | Primer Stack | `/practica20` | Completada |
+| 21 | Stack con tres pantallas | `/practica21` | Completada |
+| 22 | Personalizar la cabecera | `/practica22` | Completada |
+| 23 | Lista de tareas (Context) | `/practica23` | Completada |
+| 24 | Drawer con tareas y «About» | `/practica24/tareas` | Completada |
+| 25 | Personalización y orientación del Drawer | `/practica25` | Completada |
+| 26 | Aplicación de mascotas | `/practica26/gatos` | Completada |
+| 27 | Tabs combinadas con Stack | `/practica27/viajes` | Completada |
+| 28 | Aplicación Pokémon (PokeAPI) | `/practica28` | Completada |
+| 29 | Localización del dispositivo | `/practica29` | Completada |
+| 30 | Historial de ubicaciones (AsyncStorage) | `/practica30` | Completada |
+| 31 | Contenido web y noticias (WebView y RSS) | `/practica31` | Completada |
+| 32 | Guardar personas (SQLite) | `/practica32` | Completada |
+| 33 | Recuperar personas | `/practica33` | Completada |
+| 34 | Tienda de productos | `/practica34` | Completada |
+| 35 | Crear categorías | `/practica35` | Completada |
+| 36 | Asignar categorías a productos | `/practica36` | Completada |
+| 37 | Mostrar las categorías | `/practica37` | Completada |
+| 38 | Propietarios y casas (N:M) | `/practica38` | Completada |
+| 39 | Eliminar asociaciones | `/practica39` | Completada |
+| 40 | Guardado transaccional | `/practica40` | Completada |
+
+## Cómo ejecutar el proyecto
+
+```bash
+npm install
+npx expo start
+```
+
+Con el emulador de Android encendido pulso **`a`** en la terminal.
+
+### Dependencias que he añadido a la plantilla
+
+| Biblioteca | Para qué |
+|---|---|
+| `expo-router` (`expo-router/drawer`) y `@react-navigation/drawer` | Stack, Drawer y Tabs |
+| `react-native-gesture-handler`, `react-native-reanimated`, `react-native-worklets` | Los necesita el Drawer |
+| `@expo/vector-icons` | Iconos |
+| `expo-location` | Práctica 29 y 30 (ubicación) |
+| `@react-native-async-storage/async-storage` | Práctica 30 (historial) |
+| `react-native-webview` | Práctica 31 (WebView) |
+| `fast-xml-parser` | Práctica 31 (procesar el RSS) |
+| `expo-sqlite` | Prácticas 32 a 40 (base de datos) |
+
 
 ---
 
@@ -47,9 +118,9 @@ Como la plantilla inicial trae pantallas de ejemplo, las he limpiado dejando sol
 
 ---
 
-## Práctica 1. Hola mundo
+### Práctica 1. Hola mundo
 
-Una pantalla en `src/app/index.tsx` que muestra «¡Hola mundo! Soy Atteneri». Uso un `View` como contenedor y un `Text` para el mensaje. El contenedor ocupa toda la pantalla (`flex: 1`), está centrado en ambos ejes y tiene fondo rosa.
+Una pantalla que muestra «¡Hola mundo! Soy Atteneri». Uso un `View` como contenedor y un `Text` para el mensaje. El contenedor ocupa toda la pantalla (`flex: 1`), está centrado en ambos ejes y tiene fondo rosa.
 
 ```tsx
 import { StyleSheet, Text, View } from 'react-native';
@@ -78,7 +149,9 @@ const styles = StyleSheet.create({
 
 ### Práctica 2. Contador con dos botones
 
-He ampliado el contador anterior con un segundo botón que resta 1. Ambos comparten el mismo estado `contador`: uno llama a `setContador(n => n + 1)` y el otro a `setContador(n => n - 1)`. Además he cambiado el color del borde y del fondo y he redondeado las esquinas con `borderRadius`. Esos estilos van en el `View` contenedor, porque el `Button` nativo no deja personalizarse de esa forma.
+Una pantalla con un contador. El número vive en un estado (`contador`, con `useState(0)`) y se muestra en un `Text`. Debajo hay dos botones: «Incrementar» suma 1 con `setContador(contador + 1)` y «Decrementar» resta 1 con `setContador(contador - 1)`. Ambos comparten el mismo estado, así que al pulsar cualquiera React vuelve a pintar el número.
+
+Para el aspecto uso `StyleSheet.create()`: fondo de pantalla de color, y el número con borde de color y esquinas redondeadas (`borderWidth` y `borderRadius`). Esos estilos van en el `Text` del número y en el `View` contenedor, porque el `Button` nativo no admite ese tipo de estilos: a los botones solo les cambio el color con su propiedad `color`.
 
 ![](./imagenes/practica2.png)
 
@@ -106,7 +179,31 @@ Comprobé que no hay errores de importación y que el contador sigue funcionando
 
 ### Práctica 4. Tres cajas
 
-Una pantalla `PrincipalScreen` con el texto «Contenedor Principal» y un `View` escenario con `flex: 1`. Dentro coloco tres `Caja` de 100 × 100, cada una con un color distinto pasado por props.
+Una pantalla `TresCajasScreen` con el texto «Contenedor Principal» y un `View` escenario con `flex: 1`. Dentro coloco tres componentes `Caja` de 100 × 100. Para no repetir código, la caja es un componente reutilizable (`src/components/Caja.tsx`) que recibe por props su nombre (`nombre`) y su color de fondo (`bg`):
+
+```tsx
+type Props = { nombre: string; bg?: string };
+
+export default function Caja({ nombre, bg = 'green' }: Props) {
+  return (
+    <View style={[styles.caja, { backgroundColor: bg }]}>
+      <Text>{nombre}</Text>
+    </View>
+  );
+}
+```
+
+La pantalla usa la misma caja tres veces y solo cambia el color:
+
+```tsx
+<Caja nombre="" bg="#7f624e" />
+<Caja nombre="" bg="#769ed1" />
+<Caja nombre="" bg="#346417" />
+```
+
+El tamaño (`width: 100`, `height: 100`) está en el estilo de `Caja`, y el color se combina con él en un array de estilos (`[styles.caja, { backgroundColor: bg }]`).
+
+Al empezar, esta pantalla se llamaba `PrincipalScreen`, como pide el enunciado, y la fui ampliando en las prácticas siguientes. Después la moví a `src/screens/TresCajasScreen.tsx` para dejar cada práctica en su propio archivo y no perder las versiones anteriores. Es la que carga ahora la ruta `/practica04`.
 
 ![](./imagenes/practica4.png)
 
@@ -114,12 +211,12 @@ Una pantalla `PrincipalScreen` con el texto «Contenedor Principal» y un `View`
 
 ### Práctica 5. Modificar `flex` dinámicamente
 
-Cada caja tiene su propio estado `valorFlex` y dos botones (+ y −). El valor se muestra en la caja y se aplica como `flex` en su contenedor, así que el espacio se reorganiza al pulsar. Al restar uso `Math.max(0, n - 1)` para que nunca baje de cero.
+Cada caja tiene su propio estado (`valorFlex1`, `valorFlex2` y `valorFlex3`), que empieza en 1, y dos botones (− y +). El valor se muestra en la caja y se aplica como `flex` a esa misma caja, así que el espacio se reorganiza al pulsar. Al restar uso `Math.max(0, n - 1)` para que nunca baje de cero.
 
 ```tsx
-const [valorFlex, setValorFlex] = useState(0);
-// +: setValorFlex(n => n + 1)
-// −: setValorFlex(n => Math.max(0, n - 1))
+const [valorFlex1, setValorFlex1] = useState(1);
+// +: setValorFlex1(n => n + 1)
+// −: setValorFlex1(n => Math.max(0, n - 1))
 ```
 
 ![](./imagenes/practica5.png)
@@ -128,7 +225,7 @@ const [valorFlex, setValorFlex] = useState(0);
 
 ### Práctica 6. Sustituir los botones
 
-En la práctica 5 cambié los botones. El de `flex + 1` es un `TouchableHighlight` que muestra una alerta y sube el valor; el de `flex - 1` es un `TouchableOpacity` que lo baja. A ambos les di un aspecto propio con estilos.
+Parto de la práctica 5 y sustituyo sus botones. El de `flex + 1` es un `TouchableHighlight` que muestra una alerta y sube el valor; el de `flex - 1` es un `TouchableOpacity` que lo baja. A ambos les di un aspecto propio con estilos.
 
 ![](./imagenes/practica6.png)
 
@@ -136,7 +233,7 @@ En la práctica 5 cambié los botones. El de `flex + 1` es un `TouchableHighligh
 
 ### Práctica 7. Nombre y estilos personalizados
 
-Cada caja muestra su nombre (Caja A, B y C) y acepta estilos por props. La Caja B tiene las esquinas redondeadas y un borde distinto al resto.
+Cada caja muestra su nombre (Caja A, B y C) y tiene su propio estilo, que se combina con el estilo base de las cajas (`[styles.caja, styles.cajaB, { flex: valorFlex2 }]`). La Caja B tiene un borde grueso azul oscuro y las esquinas muy redondeadas, y la Caja C un borde blanco discontinuo con las esquinas poco redondeadas.
 
 ![](./imagenes/practica7.png)
 
@@ -184,53 +281,64 @@ Después de las primeras prácticas organizo el proyecto de esta manera, y solo 
 
 ```text
 src/
-├── app/
-│   ├── _layout.tsx
+├── app/                         # Rutas de Expo Router
+│   ├── _layout.tsx              # Stack raíz
 │   ├── index.tsx                # Índice general de prácticas
-│   ├── practica01.tsx
-│   ├── practica02.tsx
+│   ├── practica01/              # Una carpeta por práctica
+│   │   ├── _layout.tsx
+│   │   └── index.tsx
+│   ├── practica02/ ... practica40/
 │   └── ...
 ├── screens/                     # Pantallas con la implementación
 ├── components/                  # Componentes reutilizables
-├── hooks/                       # Hooks personalizados
-├── context/                     # Estados compartidos
-├── api/                         # Peticiones HTTP
+├── hooks/                       # Hooks personalizados (useCalculadora)
+├── api/                         # Peticiones HTTP (pokemon.ts, rss.ts)
 ├── db/                          # SQLite y consultas
-├── navigation/                  # Ayudas de navegación
-└── theme/                       # Estilos, colores y constantes
+└── constants/                   # Datos y estilos compartidos
 assets/                          # Imágenes y recursos
+imagenes/                        # Capturas de este README
 ```
 
-Los archivos de `src/app/` son **rutas de Expo Router**. Cada uno exporta una pantalla que está implementada en `src/screens/`, por ejemplo:
+Los archivos de `src/app/` son **rutas de Expo Router**. Cada práctica tiene su propia carpeta con un `_layout.tsx` y sus rutas. En muchas, el `index.tsx` solo exporta la pantalla implementada en `src/screens/`, por ejemplo:
 
 ```tsx
-export { default } from '../screens/InicioScreen';
+// src/app/practica01/index.tsx
+export { default } from '../../screens/HolaMundoScreen';
 ```
 
-Para ejercicios con varias pantallas (Stack, Drawer o Tabs) crearé una carpeta de rutas propia con su `_layout.tsx`.
+Para las prácticas con varias pantallas (Stack, Drawer o Tabs) esa carpeta contiene además sus propias subrutas.
 
 ### Índice de prácticas
 
-Para no perder las prácticas 1–10, `src/app/index.tsx` es ahora un índice con un enlace a cada ejercicio:
 
-```tsx
-import { Link } from 'expo-router';
-import { ScrollView, Text } from 'react-native';
-
-export default function Index() {
-  return (
-    <ScrollView contentContainerStyle={{ padding: 20, gap: 16 }}>
-      <Text>Prácticas de React Native con Expo</Text>
-      <Link href="/practica01">Práctica 1</Link>
-      <Link href="/practica02">Práctica 2</Link>
-    </ScrollView>
-  );
-}
-```
-
-Cada enlace apunta a un archivo real (por ejemplo, `src/app/practica01.tsx` exporta `HolaMundoScreen`) y voy ampliando la lista con cada práctica nueva. No dejo componentes auxiliares sueltos dentro de `src/app/`, porque Expo Router los interpretaría como rutas.
+Índice inicial:
 
 ![](./imagenes/practica10-1.png)
+
+Para no perder las prácticas anteriores, `src/app/index.tsx` es ahora un índice con una tarjeta por práctica. Genero las 40 tarjetas con un `map` y cada una es un `Link` a su ruta. Las prácticas 24, 26 y 27 abren una subruta distinta (`/practica24/tareas`, `/practica26/gatos` y `/practica27/viajes`) porque empiezan directamente en su pantalla principal:
+
+```tsx
+const practicas = Array.from({ length: 40 }, (_, i) => i + 1);
+
+{practicas.map((numero) => (
+  <Link
+    key={numero}
+    href={
+      numero === 24 ? '/practica24/tareas'
+      : numero === 26 ? '/practica26/gatos'
+      : numero === 27 ? '/practica27/viajes'
+      : (`/practica${String(numero).padStart(2, '0')}` as any)
+    }
+    asChild
+  >
+    <Pressable style={styles.card}>
+      <Text>Práctica {numero}</Text>
+    </Pressable>
+  </Link>
+))}
+```
+
+En `src/app/_layout.tsx` declaro un `Stack` con una pantalla por práctica y la cabecera oculta, para que cada una use la suya.
 
 ---
 
@@ -255,7 +363,7 @@ Si intento dividir entre cero, el hook muestra una alerta en lugar de dejar que 
 
 Una pantalla con el botón «Cambiar de color». Guardo una lista de siete colores y, al pulsar, elijo uno al azar con `Math.random()`. Una alerta me dice cuál se propone: si acepto, cambia el fondo (el estado `colorPreferido` empieza en verde); si cancelo, se queda el anterior.
 
-Quería también pedir el color escribiéndolo, pero `Alert.prompt()` solo existe en iOS, así que en Android no me sirve. Lo resuelvo con un componente propio que funciona en Expo sin instalar ningún paquete nativo.
+Quería también pedir el color escribiéndolo, pero `Alert.prompt()` solo existe en iOS, así que en Android no me sirve. Lo resuelvo en la práctica 13 con un diálogo propio hecho con `Modal` y `TextInput`, que funciona en Expo sin instalar ningún paquete nativo.
 
 ![](./imagenes/practica12.png)
 
@@ -273,19 +381,11 @@ Repito la práctica 12, pero ahora el color lo escribo yo en el diálogo. Antes 
 
 ![](./imagenes/practica13-2.png)
 
-### `Switch`
-
-`Switch` es un control booleano. Se conecta con `value` y `onValueChange`, y con `thumbColor` cambio el color del indicador.
-
-```tsx
-<Switch value={activo} onValueChange={setActivo} thumbColor={activo ? 'orange' : 'brown'} />
-```
-
 ---
 
 ### Práctica 14. Borde activado por Switch
 
-Reproduzco el control de referencia: el indicador es marrón cuando está desactivado y naranja cuando está activado. Al activarlo aparece un borde rojo alrededor de la pantalla, y al desactivarlo desaparece. Lo consigo con un estilo condicional en el contenedor (`activo && styles.bordeActivo`) y un texto que dice si está «Activado» o «Desactivado».
+Una pantalla con un `Switch` cuyo indicador es marrón cuando está desactivado y naranja cuando está activado. Al activarlo aparece un borde rojo alrededor de la pantalla, y al desactivarlo desaparece. Lo consigo con un estilo condicional en el contenedor (`activo && styles.bordeActivo`) y un texto que dice si está «Activado» o «Desactivado».
 
 ![](./imagenes/practica14.png)
 
@@ -295,7 +395,7 @@ Reproduzco el control de referencia: el indicador es marrón cuando está desact
 
 ### Práctica 15. Completar el formulario
 
-Reproduzco el ejemplo de persona (nombre, edad y jubilación) y **añado el `Switch` del campo `casado`**. Al enviar valido el nombre y que la edad sea un entero no negativo; si algo falla, sale una alerta de error, y si todo está bien, otra alerta resume los cuatro campos.
+Un formulario de persona con cuatro campos: `nombre` y `edad` (dos `TextInput`) y `casado` y `jubilado` (dos `Switch`). Todo el formulario vive en un único estado con forma de objeto (`DatosPersona`); la edad se guarda como texto y solo se convierte a número al validar, y una función genérica `cambiarCampo` actualiza cualquiera de los cuatro campos. Al enviar valido el nombre y que la edad sea un entero no negativo; si algo falla, sale una alerta de error, y si todo está bien, otra alerta y un resumen en pantalla con los cuatro campos.
 
 ![](./imagenes/practica15.png)
 
@@ -305,7 +405,7 @@ Reproduzco el ejemplo de persona (nombre, edad y jubilación) y **añado el `Swi
 
 ### Práctica 16. Lista de productos
 
-Sustituyo la lista de personas por una de ocho productos. Cada elemento muestra **nombre, precio y stock**. No pongo separador entre elementos; en su lugar uso `index` dentro de `renderItem` para alternar el color de fondo entre posiciones pares e impares. La cabecera dice «Lista Productos», está centrada y tiene un tamaño de letra mayor.
+Una `FlatList` con ocho productos. Cada elemento muestra **nombre, precio y stock**. No pongo separador entre elementos; en su lugar uso `index` dentro de `renderItem` para alternar el color de fondo entre posiciones pares e impares. La cabecera dice «Lista Productos», está centrada y tiene un tamaño de letra mayor.
 
 ![](./imagenes/practica16.png)
 
@@ -315,7 +415,7 @@ Sustituyo la lista de personas por una de ocho productos. Cada elemento muestra 
 
 Creo el componente `CardPersona.tsx`, que recibe un `id` y guarda en estado local el nombre, la altura y el peso. Calcula el IMC (peso en kg dividido entre la altura en metros al cuadrado). Acepto la coma como separador decimal y, si falta un dato o es cero o negativo, muestra `--`, así que nunca divido entre cero.
 
-La pantalla contenedora tiene un botón «+» que añade tarjetas. **Cómo lo he planteado:** la pantalla guarda un array de identificadores en estado y pinta una tarjeta por cada uno con una clave estable (`keyExtractor`). Cada tarjeta lleva sus propios campos, y para eliminarla llama a una función que recibe por props (`onEliminar`) y que filtra ese id del array del padre.
+La pantalla contenedora tiene un botón «+» que añade tarjetas. Esta guarda un array de identificadores en estado y pinta una tarjeta por cada uno con una clave estable (`keyExtractor`). Cada tarjeta lleva sus propios campos, y para eliminarla llama a una función que recibe por props (`onEliminar`) y que filtra ese id del array del padre.
 
 ![](./imagenes/practica17.png)
 
@@ -339,10 +439,11 @@ Otra pantalla con cuatro iconos de emociones encima de un `TextInput`. Al pulsar
 
 ### Práctica 20. Primer Stack
 
-Creo una pantalla **HomeScreen** que permite navegar a una segunda pantalla (`Profile`) y volver. Las dos están en `src/app/stack/p20/`, y desde el índice general añadí un enlace a `/stack/p20`.
+Creo una pantalla **HomeScreen** que permite navegar a una segunda pantalla (`Profile`) y volver. Las dos rutas están en `src/app/practica20/` (`index.tsx` y `Profile.tsx`) y exportan `HomeScreen` y `ProfileScreen` de `src/screens/`.
 
-**Lo que comprobé:** al abrir el ejercicio, la cabecera muestra el título que elegí; al pulsar el botón se abre la siguiente pantalla; y la acción de volver regresa al origen. No convertí `src/app/index.tsx` en HomeScreen para no romper el índice.
+Al abrir el ejercicio, la cabecera muestra el título que elegí; al pulsar el botón se abre la siguiente pantalla; y la acción de volver regresa al origen. No convertí `src/app/index.tsx` en HomeScreen para no romper el índice.
 
+El enunciado propone colocar esta práctica en `src/app/stack/p20/`. Yo he seguido mi propia estructura, que uso en todo el dossier: una carpeta `src/app/practicaNN/` por práctica, accesible desde el índice general. Así todas las prácticas están organizadas igual, con la misma ruta (`/practica20`) y sin mezclar tipos de navegación.
 
 ![](./imagenes/practica20-1.png)
 
@@ -352,21 +453,21 @@ Creo una pantalla **HomeScreen** que permite navegar a una segunda pantalla (`Pr
 
 ### Práctica 21. Stack con tres pantallas
 
-Monto tres pantallas con botones para navegar entre ellas. En la primera escribo un nombre de usuario y puedo abrir la segunda o la tercera; al ir a la tercera le envío ese nombre con `router.push()` y ella lo recupera con `useLocalSearchParams()` y lo muestra. Añadí una cuarta pantalla para probar las opciones de la cabecera. También probé el botón de regreso de Android y la cabecera del navegador. El ejercicio anterior se queda en su propia carpeta.
+Monto tres pantallas con botones para navegar entre ellas. En la primera escribo un nombre de usuario y puedo abrir la segunda o la tercera; al ir a la tercera le envío ese nombre con `router.push()` y ella lo recupera con `useLocalSearchParams()` y lo muestra. La cabecera del Stack va en azul oscuro con el título en blanco. También probé el botón de regreso de Android y la cabecera del navegador.
 
-![](./imagenes/practica21.png)
+![Pantalla 1: escribo el nombre de usuario](./imagenes/practica21.png)
 
-![](./imagenes/practica21-1.png)
+![Pantalla 2](./imagenes/practica21-1.png)
 
-![](./imagenes/practica21-2.png)
+![Pantalla 3: recibe el nombre](./imagenes/practica21-2.png)
 
-![](./imagenes/practica21-3.png)
+![Pantalla 3: otra comprobación](./imagenes/practica21-3.png)
 
 ---
 
 ### Práctica 22. Personalizar la cabecera
 
-Creo un Stack de dos pantallas y personalizo la cabecera: fondo `#216c76`, título en blanco y centrado, mi nombre como título y el botón visual de regreso oculto. Además le puse a la derecha un botón «saludo» que lanza una alerta. Después comparo qué pasa al volver: sin flecha, sigo pudiendo regresar con el botón de la pantalla (`router.back()`) o con el gesto de Android.
+Creo un Stack de dos pantallas y personalizo la cabecera: fondo `#216c76`, título en blanco y centrado, mi nombre como título y el botón visual de regreso oculto. Después comparo qué pasa al volver: sin flecha, sigo pudiendo regresar con el botón de la pantalla (`router.back()`) o con el gesto de Android.
 
 ![](./imagenes/practica22.png)
 
@@ -390,25 +491,17 @@ El estado vive en un Context en el `_layout.tsx` de la práctica 23, así no se 
 
 ### Práctica 24. Drawer con tareas y «About»
 
-El Drawer tiene una opción que lleva a un Stack con la pantalla de tareas y su edición, y otra opción **About** con mi información personal (nombre y curso). Reutilizo el contexto y la interfaz de la práctica 23 sin borrar aquella práctica: la pantalla de la lista mira en qué ruta está (`practica23` o `practica24`) para saber a qué carpeta navegar.
+El Drawer tiene una opción que lleva a un Stack con la pantalla de tareas y su edición, y otra opción **About** con mi información personal (nombre y curso). Reutilizo el contexto y la interfaz de la práctica 23 sin borrar aquella práctica: la pantalla de la lista mira en qué ruta está (`practica23`, `practica24` o `practica25`) para saber a qué carpeta navegar.
 
-![](./imagenes/practica24.png)
+![Pantalla About](./imagenes/practica24.png)
 
-![](./imagenes/practica24-1.png)
+![Lista de tareas con el botón del menú](./imagenes/practica24-1.png)
 
-![](./imagenes/practica24-2.png)
+![Drawer abierto](./imagenes/practica24-2.png)
 
 ---
 
 ### Práctica 25. Personalización y orientación del Drawer
-
-Parto del ejemplo anterior y **giro el emulador de Android Studio** para ver si el menú sigue visible al cambiar la orientación. Cambio el color de fondo del menú lateral (`#e0f2f1`) y fijo la anchura en **200** con `drawerStyle: { width: 200 }`.
-
-Después pruebo la opción `drawerContent` y comparo el menú con y sin ella. **Lo que observo:** en cuanto sustituyo el contenido predeterminado por uno mío, el Drawer deja de generar solo la lista de enlaces a las pantallas, y lo único que aparece es lo que dibujo yo. Por eso añado cada enlace a mano con `props.navigation.navigate(...)`: «Tareas», «About» y un «← Volver a Práctica 24». Si prefiriera conservar los enlaces automáticos, tendría que pintar `DrawerItemList` con las propiedades que recibe `drawerContent`.
-
-Esta versión la guardo en `src/app/practica25/` sin eliminar la práctica 24.
-
----
 
 #### Que la app gire con el teléfono
 
@@ -423,207 +516,316 @@ Al probar el Drawer quise girar el emulador y la app no se movía. En Expo, si `
 
 3. Guardo y recargo la app (si no lo coge, paro el servidor y vuelvo a lanzar `npx expo start`) y giro el emulador otra vez.
 
-Con `"default"` la app admite tanto vertical como horizontal; si quisiera fijarla en un solo modo usaría `"portrait"` o `"landscape"`. En el layout de esta práctica el Drawer cambia de tipo según el ancho (`drawerType: width >= 768 ? 'permanent' : 'front'`), así que en pantallas anchas el menú se queda fijo en vez de ocultarse.
+Con `"default"` la app admite tanto vertical como horizontal; si quisiera fijarla en un solo modo usaría `"portrait"` o `"landscape"`.
 
+---
 
-![](./imagenes/practica25.png)
+Parto de la práctica 24 y **giro el emulador de Android Studio** para ver si el menú sigue visible al cambiar la orientación. Cambio el color de fondo del menú lateral (`#e0f2f1`) y fijo la anchura en **200** con `drawerStyle: { width: 200 }`.
 
-![](./imagenes/practica25-1.png)
+Después pruebo la opción `drawerContent` y comparo el menú con y sin ella. En cuanto sustituyo el contenido predeterminado por uno mío, el Drawer deja de generar solo la lista de enlaces a las pantallas, y lo único que aparece es lo que dibujo yo. Por eso dibujo yo el contenido (un título «Práctica 25» y un subtítulo) y añado cada enlace a mano con `props.navigation.navigate(...)`: «Tareas» y «About». Si prefiriera conservar los enlaces automáticos, tendría que pintar `DrawerItemList` con las propiedades que recibe `drawerContent`.
+
+Además, el Drawer cambia de tipo según el ancho de la ventana (`drawerType: width >= 768 ? 'permanent' : 'front'`), así que en horizontal el menú se queda fijo en vez de ocultarse. Para ver este giro necesito haber cambiado `orientation` en `app.json` a `"default"`.
+
+![Drawer en vertical](./imagenes/practica25.png)
+
+![Drawer en horizontal: el menú queda fijo](./imagenes/practica25-1.png)
 
 ---
 
 ### Práctica 26. Aplicación de mascotas
 
-Reproducid el ejercicio de mascotas utilizando Drawer y una lista. La pantalla de listado mostrará mascotas; al pulsar una, se abrirá su ficha de detalle con los datos correspondientes. Organizar las rutas de detalle mediante identificadores evita crear un archivo distinto por cada mascota.
+Un Drawer con dos opciones, **Gatos** y **Perros**, y una lista de mascotas en cada una. Al pulsar una mascota se abre su ficha de detalle (especie, raza, edad y descripción). Como las rutas de detalle se montan con un identificador, no necesito un archivo por mascota: basta con `[id].tsx`.
 
-Podéis crear `src/app/drawer/p26/` para esta práctica y aprovechar componentes `MascotaCard` o `MascotaDetalle` definidos en `src/components/`. El ejercicio debe permanecer accesible desde el índice general.
+**Cómo lo he organizado:**
 
-![](./imagenes/practica26.png)
+- Los datos están en `src/constants/mascotas.ts`: un tipo `Mascota`, ocho mascotas (cuatro gatos y cuatro perros) y dos funciones, `mascotasPorEspecie()` y `buscarMascota(id)`.
+- `src/app/practica26/_layout.tsx` define el Drawer y sustituye su contenido por uno propio (`drawerContent`) con una imagen, el título «Mascotas» y las dos opciones. Como en la práctica 25, al reemplazar el contenido predeterminado tengo que pintar yo los enlaces con `props.navigation.navigate(...)`.
+- Cada opción es una carpeta con su propio Stack (`gatos/` y `perros/`): `index.tsx` es la lista y `[id].tsx` el detalle. En la cabecera de la lista añado un botón de menú que abre el Drawer con `navigation.toggleDrawer()`, porque el Stack tapa la cabecera del Drawer.
+- La lista es una `FlatList` con el componente `MascotaCard` (`src/components/`). El detalle usa `MascotaDetalle`. Ambas pantallas (`ListaMascotasScreen` y `DetalleMascotaScreen`) están en `src/screens/` y las comparten gatos y perros: solo cambia la propiedad `especie`.
+- En el detalle recupero el identificador con `useLocalSearchParams()`, busco la mascota y le pongo su nombre como título de la cabecera con `Stack.Screen`. Si el identificador no existe, muestro «Mascota no encontrada».
+- Los gatos van en morado y los perros en azul (`colorEspecie`), con iconos `cat` y `dog` de `MaterialCommunityIcons`.
 
-![](./imagenes/practica26-1.png)
+Desde el índice general se entra por `/practica26/gatos`.
 
-![](./imagenes/practica26-2.png)
+![Lista de gatos](./imagenes/practica26.png)
 
-![](./imagenes/practica26-3.png)
+![Detalle de un gato](./imagenes/practica26-1.png)
+
+![Lista de perros](./imagenes/practica26-2.png)
+
+![Detalle de un perro](./imagenes/practica26-3.png)
 
 ---
 
 ### Práctica 27. Tabs combinadas con Stack
 
-Implementad una combinación de pestañas y navegación Stack. Al pulsar una pestaña se abrirá su sección; desde una pantalla de la sección podréis entrar en un detalle y volver sin modificar el resto de pestañas.
+Una navegación con dos pestañas, **Viajes** y **About**. Dentro de «Viajes» hay un Stack: una lista de cuatro viajes (Lisboa, Roma, Praga y Ámsterdam) y una pantalla de detalle con destino, país, duración, precio y descripción. Desde el detalle vuelvo con un botón o con la cabecera, y la pestaña About no se toca.
 
-Organizad el conjunto dentro de una carpeta del propio ejercicio (por ejemplo, `src/app/tabs/p27/`), utilizando layouts anidados cuando sea necesario.
+**Cómo lo he organizado:**
 
-![](./imagenes/practica27.png)
+- El layout raíz usa `Tabs` con `headerShown: false`, porque la cabecera la pone el Stack de la pestaña «Viajes». Cada pestaña tiene su icono de `Ionicons` y cambia entre la versión rellena y la de contorno según esté seleccionada (`focused`).
+- Los datos de los viajes están en `src/constants/viajes.ts`, con la función `buscarViaje(id)`.
+- La lista navega con `router.push('/practica27/viajes/' + id)` y el detalle recibe el `id` con `useLocalSearchParams()`.
 
-![](./imagenes/practica27-1.png)
+Desde el índice se abre con `/practica27/viajes`.
 
-![](./imagenes/practica27-2.png)
+![Lista de viajes](./imagenes/practica27.png)
+
+![Detalle de un viaje](./imagenes/practica27-1.png)
+
+![Pestaña About](./imagenes/practica27-2.png)
 
 ---
 
 ### Práctica 28. Aplicación Pokémon
 
-Desarrollad una aplicación Pokémon utilizando datos de **PokeAPI**. Mostrad una lista de Pokémon con su nombre y, cuando sea posible, imagen; al seleccionar uno, mostrad una pantalla de detalle con información obtenida de la API. La pantalla debe manejar los estados de carga, ausencia de resultados y error de conexión.
+Una app que consulta **PokeAPI**. La pantalla principal muestra una cuadrícula de dos columnas con los 40 primeros Pokémon (imagen, número y nombre); al pulsar uno se abre su detalle con peso, altura, tipos y varios sprites.
 
-**Sugerencia de organización:** `src/api/pokemon.ts` para funciones HTTP, un componente de tarjeta reutilizable y las pantallas de lista y detalle dentro de una carpeta de rutas de la práctica 28. No es necesario instalar Axios: `fetch` ya está disponible.
+**Cómo lo he organizado:**
 
-![](./imagenes/practica28.png)
+- `src/api/pokemon.ts` concentra las peticiones con `fetch`: `cargarPokemons()` pide `/pokemon?limit=40` y `cargarPokemon(nombre)` pide `/pokemon/{nombre}`. En ambas compruebo `respuesta.ok` y lanzo un error si falla. La imagen la construyo a partir del identificador, que saco de la URL que devuelve la lista.
+- `PokemonCard.tsx` es la tarjeta reutilizable. La lista (`index.tsx`) usa `FlatList` con `numColumns={2}`.
+- La ruta de detalle es `[nombre].tsx` y recibe el nombre con `useLocalSearchParams()`.
+- Las dos pantallas gestionan **tres estados** con `useState`: *cargando* (un `ActivityIndicator`), *error* (mensaje y botón «Reintentar») y *sin resultados* (`ListEmptyComponent`). Si el error es un `TypeError`, que es lo que lanza `fetch` cuando no hay red, muestro un mensaje de error de conexión.
 
-![](./imagenes/practica28-1.png)
+Esta práctica necesita conexión a internet.
+
+![Lista de Pokémon](./imagenes/practica28.png)
+
+![Detalle de un Pokémon](./imagenes/practica28-1.png)
 
 ---
 
 ### Práctica 29. Localización del dispositivo
 
-Cread una pantalla con un botón para solicitar el permiso de ubicación y otro para obtener las coordenadas actuales. Mostrad latitud y longitud en pantalla. Si el permiso se rechaza, informad al usuario; si el dispositivo no puede obtener la posición, mostrad un error. Comprobad el ejercicio con la posición simulada de Android Studio.
+Una pantalla con dos botones: **Solicitar permiso** y **Obtener ubicación**. Al obtenerla muestro latitud y longitud. Si el permiso se rechaza o no se puede leer la posición, aparece un mensaje de error en rojo.
 
-![](./imagenes/practica29.png)
+**Cómo lo he organizado:**
 
-![](./imagenes/practica29-1.png)
+- Instalé la biblioteca con `npx expo install expo-location`.
+- Separé la lógica de la interfaz. `src/app/practica29/Localizacion.tsx` guarda los estados (`permiso`, `coordenadas`, `mensaje`, `error` y `cargando`) y llama a `Location.requestForegroundPermissionsAsync()` y `Location.getCurrentPositionAsync()`. `src/screens/LocalizacionScreen.tsx` solo dibuja la pantalla con lo que recibe por props.
+- Si pulso «Obtener ubicación» sin haber concedido antes el permiso, la función lo pide primero. Solo uso el permiso en primer plano, no pido ubicación en segundo plano.
+- `index.tsx` es una pantalla de entrada con un botón que lleva a `/practica29/Localizacion`.
 
-![](./imagenes/practica29-2.png)
+Estas capturas las hice desde el navegador con Expo web: se ve el aviso de permiso de ubicación de Chrome.
 
-![](./imagenes/practica29-3.png)
+![Pantalla de entrada](./imagenes/practica29.png)
+
+![Aviso de permiso de ubicación](./imagenes/practica29-1.png)
+
+![Permiso concedido](./imagenes/practica29-2.png)
+
+![Coordenadas obtenidas](./imagenes/practica29-3.png)
 
 ---
 
 ### Práctica 30. Historial de ubicaciones
 
-**Ampliad la práctica 29** (permisos y localización). El botón de obtener ubicación deberá solicitar el permiso cuando sea necesario y guardar en AsyncStorage **latitud, longitud y timestamp**. Mostrad en un `Text` un mensaje que confirme qué posición se ha guardado.
+Amplío la práctica 29 con **AsyncStorage**. El botón «Obtener ubicación» pide el permiso si hace falta, lee la posición y la guarda con latitud, longitud y *timestamp*. Debajo aparece un mensaje que confirma qué posición se ha guardado. El botón **«Historial»** lee la lista completa y la muestra en pantalla.
 
-Añadid otro botón llamado **«Historial»**. Al pulsarlo, leed el array completo de posiciones almacenadas en AsyncStorage y mostradlo en pantalla. Recuperad el array existente con `getItem`, convertidlo con `JSON.parse`, añadid una nueva posición y guardad de nuevo la lista con `setItem`. No sustituyáis todo el historial por la última ubicación.
+**Cómo lo he organizado:**
 
-**Comprobación:** guardad al menos dos posiciones simuladas desde Android Studio, cerrad y volved a abrir la aplicación, y comprobad que ambas continúan apareciendo en el historial.
+- Instalé `npx expo install @react-native-async-storage/async-storage`.
+- Todo el historial está guardado como un array JSON bajo una sola clave (`historial_ubicaciones`). Para añadir una posición: leo el array con `getItem` y lo convierto con `JSON.parse`, añado la nueva con `push` y vuelvo a guardar la lista completa con `setItem`. Así no sustituyo el historial por la última ubicación.
+- `leerHistorial()` devuelve un array vacío si todavía no hay nada guardado.
+- Si el historial ya está visible cuando guardo una posición nueva, se actualiza al momento.
+- Esta práctica no reutiliza `LocalizacionScreen` de la 29 para no romperla. En este caso `src/app/practica30/Localizacion.tsx` hace las dos cosas: la lógica del permiso y del almacenamiento y la interfaz del historial. En cambio, en la 29 `Localizacion.tsx` solo tiene la lógica y `LocalizacionScreen.tsx` solo la interfaz.
 
-![](./imagenes/practica30.png)
+La captura muestra el historial en el navegador. Los datos de AsyncStorage persisten entre ejecuciones de la aplicación.
+
+![Historial de ubicaciones](./imagenes/practica30.png)
 
 ---
 
 ### Práctica 31. Contenido web y noticias
 
-Reproducid el ejercicio del dossier relacionado con WebView y noticias RSS. Cargad una página web en una pantalla y, para la parte RSS, obtened una fuente válida, procesad sus elementos y mostrad títulos y enlaces en una lista. Al pulsar una noticia podéis mostrar su página utilizando WebView.
+Tres pantallas dentro de un Stack: una **página web** cargada en una `WebView`, una **lista de noticias RSS** y la **noticia** abierta en otra `WebView`.
 
-Si la fuente RSS elegida no responde o bloquea las peticiones, elegid otra fuente RSS pública e indicadlo en el README. Para transformar XML en objetos JavaScript podéis utilizar una biblioteca compatible con Expo, instalada según la documentación de su versión.
+**Cómo lo he organizado:**
 
-![](./imagenes/practica31-1.png)
+- Instalé `npx expo install react-native-webview` y `npm install fast-xml-parser` para convertir el XML del RSS en objetos.
+- `PaginaWebScreen` carga `https://reactnative.dev/` con `startInLoadingState` y un indicador de carga.
+- `src/api/rss.ts` descarga la fuente con `fetch`, la lee como texto y la procesa con `XMLParser`. De cada `item` me quedo con título, enlace y fecha, y descarto los que no tienen enlace. Con la opción `isArray` me aseguro de que `item` siempre sea una lista, aunque la fuente traiga una sola noticia.
+- Uso la fuente pública de **BBC Mundo** (`https://feeds.bbci.co.uk/mundo/rss.xml`). Si dejara de responder, solo habría que cambiar la constante `URL_RSS`.
+- `NoticiasScreen` muestra títulos y enlaces en una `FlatList`, con estado de carga y mensaje de error. Al pulsar una noticia navego con `router.push` y le paso la URL y el título como parámetros. `NoticiaScreen` los recibe con `useLocalSearchParams()` y abre la página en una `WebView`.
+- Las pantallas están en `src/screens/`, y los archivos `PaginaWeb.tsx`, `Noticias.tsx` y `Noticia.tsx` de `src/app/practica31/` solo las exportan como rutas.
 
-![](./imagenes/practica31.png)
+Necesita conexión a internet.
 
-![](./imagenes/practica31-2.png)
+![Página web en WebView](./imagenes/practica31-1.png)
+
+![Lista de noticias RSS](./imagenes/practica31.png)
+
+![Noticia abierta en WebView](./imagenes/practica31-2.png)
+
+---
+
+## Bases de datos con SQLite
+
+Para las prácticas de bases de datos uso `expo-sqlite` (instalado con `npx expo install expo-sqlite`, y añadido como plugin en `app.json`). Todo el acceso a datos está en `src/db/`, separado de las pantallas.
+
+- `database.ts` abre `dossier.db` una sola vez y reutiliza la conexión. Al abrirla ejecuto `PRAGMA foreign_keys = ON`.
+- Las tablas se crean con `CREATE TABLE IF NOT EXISTS`, y guardo la promesa de preparación para no repetir la creación cada vez que entro en una pantalla.
+- Los datos que escribe el usuario siempre van como parámetros (`?`) en `runAsync`, `getFirstAsync` y `getAllAsync`, nunca concatenados en la sentencia SQL.
+
+Para poder ver la base de datos en el navegador (Expo web) he creado el archivo `metro.config.js` en la raíz del proyecto. Añade `wasm` a las extensiones de recursos y, en el servidor de desarrollo, envía las cabeceras `Cross-Origin-Embedder-Policy: credentialless` y `Cross-Origin-Opener-Policy: same-origin`, que `expo-sqlite` necesita en la web:
+
+```js
+const { getDefaultConfig } = require('expo/metro-config');
+
+const config = getDefaultConfig(__dirname);
+
+config.resolver.assetExts.push('wasm');
+
+config.server.enhanceMiddleware = (middleware) => {
+  return (req, res, next) => {
+    res.setHeader('Cross-Origin-Embedder-Policy', 'credentialless');
+    res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+    middleware(req, res, next);
+  };
+};
+
+module.exports = config;
+```
 
 ---
 
 ### Práctica 32. Guardar personas
 
-Implementad el alta de personas. Preparad la tabla, cread un formulario y almacenad los registros con `runAsync`. Comprobad que aparecen en la base de datos y que no se duplican tablas al volver a entrar en la pantalla.
+Un formulario con un campo de nombre que guarda personas en la tabla `personas`. Debajo se muestra cuántas hay guardadas.
 
-![](./imagenes/practica32.png)
+`crearTablaPersonas()` crea la tabla si no existe (`id` autoincremental y `nombre`), así que al volver a entrar en la pantalla no se duplica nada. Para comprobarlo imprimo por consola la lista de tablas con `listarTablas()`. Guardo con `runAsync('INSERT INTO personas (nombre) VALUES (?)', nombre)` y recojo el identificador con `lastInsertRowId`, que enseño en el mensaje de confirmación. No dejo guardar un nombre vacío, y el formulario no se activa hasta que la tabla está lista.
+
+![Guardar personas](./imagenes/practica32.png)
 
 ---
 
 ### Práctica 33. Recuperar personas
 
-Ampliad el trabajo anterior para recuperar y listar los registros guardados. Utilizad `getAllAsync`, `FlatList` y una función de actualización tras insertar nuevos datos. Ambas prácticas deberán seguir siendo accesibles desde el índice general.
+Amplío la práctica 32 para que la pantalla también **liste** lo guardado. `listarPersonas()` usa `getAllAsync<Persona>('SELECT id, nombre FROM personas ORDER BY id')` y los datos se muestran en una `FlatList` con el identificador como `keyExtractor`. Después de cada alta vuelvo a consultar la base para que la lista se actualice, y además se puede refrescar arrastrando hacia abajo (`onRefresh`). Si no hay registros, aparece «Todavía no hay personas guardadas».
 
-![](./imagenes/practica33.png)
+![Personas guardadas](./imagenes/practica33.png)
 
 ---
 
 ### Práctica 34. Tienda de productos
 
-Cread una aplicación de tienda dentro del ejercicio con pestañas: en una pestaña se introducen productos alimentarios (`nombre`, `precio`, `stock` y `descontinuado`); en la otra se consulta la lista aplicando filtros de subcadena del nombre, precio mínimo y máximo, y un `Switch` para ordenar por nombre de forma ascendente. Guardad los productos en SQLite y consultadlos con `SELECT` parametrizados.
+Una tienda con dos pestañas:
 
-![](./imagenes/practica34.png)
+- **Añadir:** formulario con `nombre`, `precio`, `stock` y un `Switch` de `descontinuado`. Valido que el nombre no esté vacío, que el precio sea un número mayor o igual que 0 (acepto la coma decimal) y que el stock sea un entero no negativo. El booleano se guarda como `0` o `1`.
+- **Consultar:** lista de productos con filtros por parte del nombre, precio mínimo, precio máximo y un `Switch` para ordenar por nombre de forma ascendente. La lista se vuelve a consultar cada vez que cambia un filtro o cuando entro en la pestaña (`useFocusEffect`).
 
-![](./imagenes/practica34-1.png)
+La consulta la construyo en `buscarProductos()` con `SELECT` parametrizado. Solo añado a `WHERE` las condiciones de los filtros rellenados: `nombre LIKE ?` (con `%texto%`), `precio >= ?` y `precio <= ?`. Los valores van en un array de parámetros, y el orden (`ORDER BY nombre ASC` o `ORDER BY id`) lo elijo yo desde el código según el `Switch`, nunca con texto escrito por el usuario.
 
-![](./imagenes/practica34-2.png)
+![Añadir producto](./imagenes/practica34.png)
 
-![](./imagenes/practica34-3.png)
+![Consultar productos](./imagenes/practica34-1.png)
+
+![Consultar con filtros](./imagenes/practica34-2.png)
+
+![Consultar ordenado por nombre](./imagenes/practica34-3.png)
 
 ---
 
 ### Práctica 35. Crear categorías
 
-Ampliad la tienda añadiendo una pestaña para registrar categorías. Guardadlas en la tabla `categorias` y comprobad que se pueden recuperar.
+Añado a la tienda de la práctica 34 una tercera pestaña, **Categorías**, para registrarlas. `insertarCategoria()` guarda el nombre en la tabla `categorias`, que tiene `nombre TEXT NOT NULL UNIQUE`, y la lista de categorías se recupera con `SELECT ... ORDER BY nombre`. Si intento guardar una categoría repetida, la base de datos lanza un error `UNIQUE` y lo traduzco a «La categoría … ya existe».
 
-![](./imagenes/practica35.png)
+![Pestaña Categorías](./imagenes/practica35.png)
 
 ---
 
 ### Práctica 36. Asignar categorías a productos
 
-Modificad el formulario de creación de productos para seleccionar una categoría existente y almacenar su referencia. Comprobad que el producto queda asociado correctamente. Mantened las pestañas y funciones de la práctica 34.
+Modifico el formulario de alta de productos para elegir una categoría ya guardada, que se selecciona entre unas etiquetas pulsables, y guardar su referencia en `productos.categoria_id`. No dejo guardar el producto sin categoría.
 
-![](./imagenes/practica36.png)
+La tabla `productos` ya existía desde la práctica 34 y no podía borrarla. Lo resuelvo con una migración controlada en `prepararTiendaConCategorias()`: consulto `PRAGMA table_info(productos)` y, solo si falta la columna, ejecuto `ALTER TABLE productos ADD COLUMN categoria_id INTEGER REFERENCES categorias(id)`. Así se conservan los productos anteriores.
 
-![](./imagenes/practica36-1.png)
+La consulta de la pestaña «Consultar» pasa a usar un `LEFT JOIN` con `categorias` para mostrar también el nombre de la categoría. Las pestañas y los filtros de la práctica 34 siguen funcionando igual.
+
+![Añadir producto con categoría](./imagenes/practica36.png)
+
+![Consultar con categoría](./imagenes/practica36-1.png)
 
 ---
 
 ### Práctica 37. Mostrar las categorías
 
-Añadid una pestaña que presente todas las categorías en una `FlatList`. Debajo de cada una, mostrad los productos relacionados; para comprobar los datos durante el desarrollo, podéis utilizar `JSON.stringify()` para representar temporalmente sus datos. No cambiéis el diseño de los formularios anteriores para resolver esta práctica.
+Añado una pestaña **Listado** con todas las categorías en una `FlatList`. Debajo de cada una aparecen sus productos con el precio y el número de productos de la categoría. `listarCategoriasConProductos()` hace una sola consulta con `LEFT JOIN` entre `categorias` y `productos` y después agrupo las filas por categoría en TypeScript. Con `LEFT JOIN` también salen las categorías que todavía no tienen ningún producto («Sin productos en esta categoría»). Mientras desarrollaba, mostraba además los datos con `JSON.stringify()`; lo dejé controlado con la constante `MODO_DEPURACION`. Los formularios anteriores no los cambié.
 
-![](./imagenes/practica37.png)
+![Listado de categorías con sus productos](./imagenes/practica37.png)
 
-![](./imagenes/practica37-1.png)
+![Listado con más productos](./imagenes/practica37-1.png)
 
 ---
 
 ### Práctica 38. Propietarios y casas
 
-Reproducid el ejercicio del dossier con pestañas para dar de alta personas propietarias, registrar casas y establecer asociaciones entre ambos. Añadid una lista de propietarios con sus casas, mostrando la información relacionada mediante `FlatList` y `JSON.stringify()` o una presentación equivalente. Todas las acciones deben guardarse en SQLite.
+Una relación **N:M**: un propietario puede tener varias casas y una casa puede tener varios propietarios. La app tiene cuatro pestañas:
 
-![](./imagenes/practica38.png)
+1. **Propietarios:** alta y lista.
+2. **Casas:** alta con referencia catastral y dirección.
+3. **Asociar:** elijo un propietario y una casa entre etiquetas pulsables y guardo la asociación.
+4. **Listado:** `FlatList` de propietarios con sus casas.
 
-![](./imagenes/practica38-1.png)
+**Cómo lo he resuelto:**
 
-![](./imagenes/practica38-2.png)
+- Tres tablas: `propietarios`, `casas` (con `referencia_catastral` como clave primaria) y la intermedia `propietarios_casas`, con clave primaria compuesta `(propietario_id, casa_ref)` y dos claves externas. La clave compuesta impide guardar dos veces la misma asociación.
+- Cada asociación es una fila de la tabla intermedia, en lugar de guardar una lista de casas en una celda.
+- `obtenerCasasDePropietario(id)` recupera las casas de un propietario con un `JOIN`, y `listarPropietariosConCasas()` la usa para montar el listado.
+- Capturo los errores de SQLite y los traduzco: `UNIQUE` en una casa repetida o en una asociación que ya existe, y `FOREIGN KEY` cuando el propietario o la casa no existen.
+- El listado muestra la información relacionada y, mientras depuraba, también `JSON.stringify()` (de nuevo con `MODO_DEPURACION`).
+- Los estilos compartidos de las pestañas están en `src/constants/estilosPropietariosCasas.ts`.
 
-![](./imagenes/practica38-3.png)
+![Propietario guardado](./imagenes/practica38.png)
 
-![](./imagenes/practica38-4.png)
+![Listado antes de asociar: el propietario aún no tiene casas](./imagenes/practica38-1.png)
+
+![Casa guardada](./imagenes/practica38-2.png)
+
+![Asociar propietario y casa](./imagenes/practica38-3.png)
+
+![Listado después de asociar: el propietario ya tiene su casa](./imagenes/practica38-4.png)
 
 ---
 
 ### Práctica 39. Eliminar asociaciones
 
-Añadid una pestaña con un campo para el identificador de propietario y otro para la referencia catastral de la casa. Al pulsar el botón de eliminación, borrad **solo la fila correspondiente de `propietarios_casas`**, sin borrar los datos de las entidades principales.
+Sobre la práctica 38 añado una quinta pestaña, **Eliminar**, con un campo para el identificador del propietario y otro para la referencia catastral de la casa. Debajo muestro las asociaciones actuales, y al pulsar una rellena los dos campos.
 
-```tsx
-await db.runAsync(
-  'DELETE FROM propietarios_casas WHERE propietario_id = ? AND casa_ref = ?',
-  propietarioId, referencia
-);
-```
+La función devuelve `resultado.changes`. Si es 0, aviso de que esa asociación no existe y no se ha borrado nada. Si se borra, el mensaje indica que el propietario y la casa siguen guardados, porque solo se elimina la fila de la tabla intermedia. Valido que el identificador sea un entero positivo y que la referencia no esté vacía. Comprobé que las demás asociaciones permanecen intactas.
 
-Comprobad que las demás asociaciones permanecen intactas.
+![Antes de eliminar: una asociación](./imagenes/practica39.png)
 
-![](./imagenes/practica39.png)
-
-![](./imagenes/practica39-1.png)
+![Después de eliminar: la asociación ya no aparece](./imagenes/practica39-1.png)
 
 ---
 
 ### Práctica 40. Guardado transaccional
 
-Partiendo del ejercicio de propietarios y casas, implementad una función de acceso a datos denominada **`saveAtOnce(casas: Casa[])`**. Debe guardar un array de casas en una única transacción: o se guardan todas, o no se guarda ninguna. Preparad un caso correcto y otro que produzca un error controlado; verificad después el estado de la base de datos.
+Sobre la práctica 39 añado una sexta pestaña, **Transacción**, con dos botones: un caso correcto y otro que produce un error controlado.
 
-![](./imagenes/practica40.png)
+La función de acceso a datos es `saveAtOnce(casas: Casa[])`, en `src/db/guardadoTransaccional.ts`. Comprueba que hay casas y que ninguna tiene campos vacíos, y después guarda todas dentro de `db.withExclusiveTransactionAsync(async tx => { ... })`, ejecutando los `INSERT` con `tx.runAsync`. Si falla uno, se lanza el error y la transacción no se confirma: o se guardan todas, o ninguna. Cuando el fallo es una clave primaria repetida, lo convierto en un mensaje claro («La referencia catastral … está repetida»).
 
-![](./imagenes/practica40-1.png)
+- **Caso correcto:** guarda tres casas con referencias nuevas (`TRX-…`). En la captura, la lista pasa de 1 casa a 4.
+- **Caso con error:** intenta guardar tres casas donde la tercera repite la referencia de la primera. La transacción se cancela y la lista se queda en 4 casas, así que no se ha guardado ni siquiera la primera.
+
+![Caso correcto: 1 casa antes y 4 después](./imagenes/practica40.png)
+
+![Caso con error: sigue habiendo 4 casas](./imagenes/practica40-1.png)
 
 ---
 
-## Comprobación final y entrega del dossier
+## Comprobación final
 
-Antes de la entrega definitiva, abrid el proyecto en el emulador de Android Studio y comprobad, desde el índice de prácticas, que los resultados anteriores siguen siendo accesibles. Revisad los errores de consola, la navegación, los formularios, los permisos y la persistencia de las bases de datos. Si una funcionalidad depende de una conexión o permiso, indicadlo en el `README.md`.
+Antes de entregar abro el proyecto y recorro el índice de prácticas para comprobar que todas siguen accesibles. Esto es lo que depende de algo externo:
 
-**Repositorio único:** entregad el enlace al repositorio actualizado, junto con la documentación de todas las prácticas. Las entregas parciales, los commits descriptivos con fecha y el plazo definitivo son los publicados en el Aula Virtual.
+- **Internet:** las prácticas 28 (PokeAPI) y 31 (página web y RSS), además de las imágenes remotas de alguna práctica anterior.
+- **Permisos:** las prácticas 29 y 30 piden el permiso de ubicación en primer plano. Si se rechaza, la app lo avisa.
+- **Persistencia:** la práctica 30 guarda en AsyncStorage y las prácticas 32 a 40 en SQLite (`dossier.db`), así que los datos se conservan entre ejecuciones.
+- **Orientación:** para probar el giro del Drawer (prácticas 24 y 25) `app.json` tiene `"orientation": "default"`.
 
-## Documentación oficial de consulta
+## Documentación consultada
 
 - [Expo: crear un proyecto](https://docs.expo.dev/get-started/create-a-project/)
 - [Expo: configurar el entorno Android](https://docs.expo.dev/get-started/set-up-your-environment/)
