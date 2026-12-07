@@ -18,7 +18,7 @@ export default function HomeScreen() {
                     Práctica 20. Primer Stack con Expo Router
                 </Text>
 
-                <Link href="/stack/p20/Profile" asChild>
+                <Link href="/practica20/Profile" asChild>
                     <TouchableOpacity style={styles.boton}>
                         <Text style={styles.textoBoton}>Ir a Profile</Text>
                         <Ionicons name="arrow-forward-outline" size={20} color="#ffffff" />

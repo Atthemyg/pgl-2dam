@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { View, Text, TextInput, Button, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
+import { router } from 'expo-router';
 
 export default function PrimeraPantalla() {
-  const router = useRouter();
   const [nombreUsuario, setNombreUsuario] = useState('');
 
   return (
@@ -31,12 +30,11 @@ export default function PrimeraPantalla() {
           onPress={() =>
             router.push({
               pathname: '/practica21/Tercera',
-              params: { usuario: nombreUsuario },
+              params: { userName: nombreUsuario },
             })
           }
         />
       </View>
-
     </View>
   );
 }

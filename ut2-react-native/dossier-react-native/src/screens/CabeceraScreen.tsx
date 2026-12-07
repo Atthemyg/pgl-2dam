@@ -11,7 +11,7 @@ export default function PantallaDos() {
         No hay flecha arriba, pero puedes volver con el botón o deslizando desde el borde en Android.
       </Text>
       <Button
-        title="Volver atrás (router.back)"
+        title="Volver atrás"
         color="#216c76"
         onPress={() => router.back()}
       />

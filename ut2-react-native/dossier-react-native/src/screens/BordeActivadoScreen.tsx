@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import {
     View,
@@ -7,7 +6,7 @@ import {
     Switch,
 } from 'react-native';
 
-export default function AlertasScreen() {
+export default function BordeActivadoScreen() {
 
     const [activo, setActivo] = useState(false);
 
@@ -18,7 +17,6 @@ export default function AlertasScreen() {
                 activo && styles.bordeActivo,
             ]}
         >
-
             <Text style={styles.titulo}>
                 Práctica 14
             </Text>
@@ -34,19 +32,17 @@ export default function AlertasScreen() {
             <Switch
                 value={activo}
                 onValueChange={setActivo}
-                thumbColor={activo ? 'orange' : 'brown'}
+                thumbColor={activo ? '#FFA500' : '#A52A2A'}
                 trackColor={{
-                    false: 'blue',
-                    true: 'red',
+                    false: '#A52A2A',
+                    true: '#FFA500',
                 }}
             />
-
         </View>
     );
 }
 
 const styles = StyleSheet.create({
-
     contenedor: {
         flex: 1,
         justifyContent: 'center',
@@ -75,5 +71,4 @@ const styles = StyleSheet.create({
         fontSize: 18,
         marginBottom: 15,
     },
-
 });

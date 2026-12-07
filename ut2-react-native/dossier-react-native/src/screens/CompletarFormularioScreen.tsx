@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import {
     View,
@@ -25,6 +26,8 @@ export default function FormulariosScreen() {
         jubilado: false,
     });
 
+    const [enviado, setEnviado] = useState(false);
+
     function cambiarCampo<K extends keyof DatosPersona>(
         campo: K,
         valor: DatosPersona[K]
@@ -33,6 +36,8 @@ export default function FormulariosScreen() {
             ...actual,
             [campo]: valor,
         }));
+
+        setEnviado(false);
     }
 
     function enviarFormulario() {
@@ -53,12 +58,14 @@ export default function FormulariosScreen() {
             return;
         }
 
+        setEnviado(true);
+
         Alert.alert(
             'Formulario completado',
             `Nombre: ${datos.nombre}
-            Edad: ${edadNumero}
-            Casado: ${datos.casado ? 'Sí' : 'No'}
-            Jubilado: ${datos.jubilado ? 'Sí' : 'No'}`
+Edad: ${edadNumero}
+Casado: ${datos.casado ? 'Sí' : 'No'}
+Jubilado: ${datos.jubilado ? 'Sí' : 'No'}`
         );
     }
 
@@ -115,7 +122,7 @@ export default function FormulariosScreen() {
                     thumbColor={datos.jubilado ? 'orange' : 'brown'}
                 />
             </View>
-            
+
             <View style={styles.boton}>
                 <Button
                     title="Enviar formulario"
@@ -123,27 +130,31 @@ export default function FormulariosScreen() {
                 />
             </View>
 
-            <Text style={styles.subtitulo}>
-                Resumen de los datos:
-            </Text>
+            {enviado && (
+                <>
+                    <Text style={styles.subtitulo}>
+                        Resumen de los datos:
+                    </Text>
 
-            <View style={styles.resumen}>
-                <Text style={styles.resultado}>
-                    Nombre: {datos.nombre}
-                </Text>
+                    <View style={styles.resumen}>
+                        <Text style={styles.resultado}>
+                            Nombre: {datos.nombre}
+                        </Text>
 
-                <Text style={styles.resultado}>
-                    Edad: {datos.edad}
-                </Text>
+                        <Text style={styles.resultado}>
+                            Edad: {datos.edad}
+                        </Text>
 
-                <Text style={styles.resultado}>
-                    Casado: {datos.casado ? 'Sí' : 'No'}
-                </Text>
+                        <Text style={styles.resultado}>
+                            Casado: {datos.casado ? 'Sí' : 'No'}
+                        </Text>
 
-                <Text style={styles.resultado}>
-                    Jubilado: {datos.jubilado ? 'Sí' : 'No'}
-                </Text>
-            </View>
+                        <Text style={styles.resultado}>
+                            Jubilado: {datos.jubilado ? 'Sí' : 'No'}
+                        </Text>
+                    </View>
+                </>
+            )}
 
         </View>
     );

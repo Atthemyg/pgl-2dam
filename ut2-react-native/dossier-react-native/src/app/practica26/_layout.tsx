@@ -14,7 +14,7 @@ function contenidoDrawer(props: any) {
   return (
     <DrawerContent {...props}>
       <View style={styles.cabecera}>
-        <Image source={require('../../../assets/gato.jpeg')} style={styles.avatar} />
+        <Image source={require('../../../assets/gato.jpg')} style={styles.avatar} />
         <Text style={styles.titulo}>Mascotas</Text>
       </View>
 

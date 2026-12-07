@@ -1,43 +1,61 @@
+
 import React, { useState } from 'react';
-import { View, Text, Pressable, useWindowDimensions, StyleSheet } from 'react-native';
-import { Drawer, DrawerContent } from 'expo-router/drawer';
-import { router } from 'expo-router';
+import {
+  View,
+  Text,
+  Pressable,
+  useWindowDimensions,
+  StyleSheet,
+} from 'react-native';
+
+import { Drawer } from 'expo-router/drawer';
+import { DrawerContentScrollView } from '@react-navigation/drawer';
+
 import { TareasContext, Tarea } from '../practica23/_layout';
 
-function drawerPersonalizado(props: any) {
+function DrawerPersonalizado(props: any) {
   return (
-    <DrawerContent {...props}>
+    <DrawerContentScrollView {...props}>
       <View style={styles.cabecera}>
         <Text style={styles.titulo}>Práctica 25</Text>
+        <Text style={styles.subtitulo}>
+          Menú de navegación
+        </Text>
       </View>
 
       <Pressable
-        style={styles.botonMenu}
+        style={styles.opcion}
         onPress={() => props.navigation.navigate('tareas')}
       >
-        <Text style={styles.textoBoton}>Tareas</Text>
+        <Text style={styles.textoOpcion}>📋 Tareas</Text>
       </Pressable>
 
       <Pressable
-        style={styles.botonMenu}
+        style={styles.opcion}
         onPress={() => props.navigation.navigate('About')}
       >
-        <Text style={styles.textoBoton}>About</Text>
+        <Text style={styles.textoOpcion}>ℹ️ About</Text>
       </Pressable>
 
-      <Pressable
-        style={styles.botonMenu}
-        onPress={() => router.push('/practica24/tareas')}
-      >
-        <Text style={styles.textoVolver}>← Volver a Práctica 24</Text>
-      </Pressable>
-    </DrawerContent>
+    </DrawerContentScrollView>
   );
 }
 
 export default function Practica25Layout() {
   const dimensions = useWindowDimensions();
-  const [tareas, setTareas] = useState<Tarea[]>([]);
+
+  const [tareas, setTareas] = useState<Tarea[]>([
+    {
+      id: 1,
+      texto: 'Repasar Expo Router',
+      completada: true,
+    },
+    {
+      id: 2,
+      texto: 'Implementar Context',
+      completada: false,
+    },
+  ]);
 
   return (
     <TareasContext.Provider value={{ tareas, setTareas }}>
@@ -47,22 +65,33 @@ export default function Practica25Layout() {
             width: 200,
             backgroundColor: '#e0f2f1',
           },
-          drawerActiveTintColor: '#00776a',
+          drawerActiveTintColor: '#00796b',
           headerTintColor: '#fff',
           headerStyle: {
-            backgroundColor: '#00776a',
+            backgroundColor: '#00796b',
           },
-          drawerType: dimensions.width >= 768 ? 'permanent' : 'front',
+          drawerType:
+            dimensions.width >= 768 ? 'permanent' : 'front',
         }}
-        drawerContent={(props) => drawerPersonalizado(props)}
+        drawerContent={(props) => (
+          <DrawerPersonalizado {...props} />
+        )}
       >
         <Drawer.Screen
           name="tareas"
-          options={{ title: 'Tareas', headerShown: false }}
+          options={{
+            title: 'Tareas',
+            drawerLabel: 'Tareas',
+            headerShown: false,
+          }}
         />
+
         <Drawer.Screen
           name="About"
-          options={{ title: 'About' }}
+          options={{
+            title: 'About',
+            drawerLabel: 'About',
+          }}
         />
       </Drawer>
     </TareasContext.Provider>
@@ -77,22 +106,22 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   titulo: {
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: 'bold',
     color: '#004d40',
   },
-  botonMenu: {
-    paddingVertical: 12,
+  subtitulo: {
+    fontSize: 13,
+    color: '#546e6a',
+    marginTop: 4,
+  },
+  opcion: {
+    paddingVertical: 16,
     paddingHorizontal: 16,
   },
-  textoBoton: {
-    fontSize: 15,
-    color: '#00695c',
-    fontWeight: '500',
-  },
-  textoVolver: {
-    fontSize: 14,
-    fontWeight: 'bold',
+  textoOpcion: {
+    fontSize: 16,
     color: '#004d40',
+    fontWeight: '500',
   },
 });

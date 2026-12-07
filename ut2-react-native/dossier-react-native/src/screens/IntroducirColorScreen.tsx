@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import {
     View,
@@ -8,7 +7,6 @@ import {
     Modal,
     TextInput,
     Alert,
-    Switch,
 } from 'react-native';
 
 export default function AlertasScreen() {
@@ -16,7 +14,6 @@ export default function AlertasScreen() {
     const [fondo, setFondo] = useState('green');
     const [visible, setVisible] = useState(false);
     const [colorEscrito, setColorEscrito] = useState('lightblue');
-    const [activo, setActivo] = useState(false);
 
     const coloresValidos = [
         'red', 'blue', 'green', 'yellow',
@@ -103,28 +100,6 @@ export default function AlertasScreen() {
                 </View>
             </Modal>
 
-            <View style={styles.switchContainer}>
-
-                <Text style={styles.texto}>
-                    Ejemplo Switch:
-                </Text>
-
-                <Switch
-                    value={activo}
-                    onValueChange={setActivo}
-                    thumbColor={activo ? 'orange' : 'brown'}
-                    trackColor={{
-                        false: 'blue',
-                        true: 'red',
-                    }}
-                />
-
-                <Text style={styles.texto}>
-                    {activo ? 'Activado' : 'Desactivado'}
-                </Text>
-
-            </View>
-
         </View>
     );
 }
@@ -184,11 +159,6 @@ const styles = StyleSheet.create({
     botones: {
         flexDirection: 'row',
         justifyContent: 'space-around',
-    },
-
-    switchContainer: {
-        alignItems: 'center',
-        marginTop: 40,
     },
 
 });

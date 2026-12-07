@@ -1,9 +1,8 @@
+
 import { View, Text, Button, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
+import { router } from 'expo-router';
 
 export default function SegundaPantalla() {
-  const router = useRouter();
-
   return (
     <View style={styles.container}>
       <Text style={styles.titulo}>Estás en la Segunda Pantalla</Text>
@@ -13,13 +12,13 @@ export default function SegundaPantalla() {
         onPress={() =>
           router.push({
             pathname: '/practica21/Tercera',
-            params: { usuario: 'Invitado desde Pantalla 2' },
+            params: { userName: 'Invitado' },
           })
         }
       />
 
       <Button
-        title="Volver atrás (router.back)"
+        title="Volver atrás"
         color="#64748b"
         onPress={() => router.back()}
       />
@@ -28,6 +27,12 @@ export default function SegundaPantalla() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20, gap: 15 },
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+    gap: 15,
+  },
   titulo: { fontSize: 20, fontWeight: 'bold' },
 });
